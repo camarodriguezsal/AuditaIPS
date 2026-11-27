@@ -1,0 +1,89 @@
+spec_version: "1.0.0"
+system: "AuditaIPS"
+methodology: "Spec-Driven Development (SDD)"
+
+non_functional_requirements:
+  - id: "NFR-01"
+    category: "Latencia (Ingesta y API Síncrona)"
+    bounded_context: "BC-1"
+    metric: "Latencia de respuesta en validación RIPS JSON + pseudonimización de paquete estándar (<= 5 MB)"
+    target:
+      p95_ms: 850
+      p99_ms: 1500
+    measurement_method: "Pruebas de carga k6 con 50 usuarios concurrentes sobre POST /api/v1/paquetes"
+    bdd_scenarios: ["NFR-SC01"]
+
+  - id: "NFR-02"
+    category: "Latencia (Herramientas MCP Determinísticas)"
+    bounded_context: "BC-2, BC-3, BC-4"
+    metric: "Latencia de invocación de servidores MCP (mcp-tariff-catalog y mcp-co-calendar)"
+    target:
+      p95_ms: 120
+      p99_ms: 250
+    measurement_method: "Instrumentación OpenTelemetry sobre llamadas JSON-RPC MCP en percentil rolling 5 min"
+    bdd_scenarios: ["NFR-SC02"]
+
+  - id: "NFR-03"
+    category: "Latencia (Pipeline Agéntico RAG + Pre-Auditoría)"
+    bounded_context: "BC-3"
+    metric: "Tiempo extremo a extremo desde PaqueteAnonimizadoListo hasta DictamenPreAuditoriaEmitido (hasta 15 ítems CUPS)"
+    target:
+      p95_ms: 8000
+      p99_ms: 12000
+    measurement_method: "Trazas distribuidas OpenTelemetry por ejecución de Agente Pre-Auditor"
+    bdd_scenarios: ["NFR-SC03"]
+
+  - id: "NFR-04"
+    category: "Throughput (Rendimiento Sostenido)"
+    bounded_context: "BC-1, BC-2, BC-3, BC-4"
+    metric: "Capacidad sostenida de peticiones síncronas y encolamiento de paquetes en picos de cierre mensual de facturación"
+    target:
+      sustained_rps: 100
+      peak_burst_rps: 250
+      error_rate_max_percent: 0.5
+    measurement_method: "Prueba de estrés de 30 minutos simulando cierre contable de 40 IPS simultáneas"
+    bdd_scenarios: ["NFR-SC04"]
+
+  - id: "NFR-05"
+    category: "Disponibilidad (SLA Operativo)"
+    bounded_context: "BC-1, BC-2, BC-3, BC-4"
+    metric: "Disponibilidad mensual del servicio en horario crítico de facturación y radicación"
+    target:
+      availability_percent: 99.5
+      max_monthly_downtime_minutes: 216
+    measurement_method: "Monitoreo sintético externo cada 60 segundos sobre healthchecks /health/ready"
+    bdd_scenarios: ["NFR-SC05"]
+
+  - id: "NFR-06"
+    category: "Tolerancia a Fallos y Resiliencia"
+    bounded_context: "BC-3, BC-4"
+    metric: "Resiliencia ante indisponibilidad del proveedor LLM externo o de un servidor MCP"
+    target:
+      circuit_breaker_failure_threshold_percent: 50
+      circuit_breaker_window_seconds: 30
+      max_retries_with_backoff: 3
+      rpo_minutes: 5
+      rto_minutes: 15
+      zero_packet_loss: true
+    measurement_method: "Chaos testing inyectando errores HTTP 503/timeout hacia el LLM y verificando reencolamiento en DLQ + modo degradado determinístico"
+    bdd_scenarios: ["NFR-SC06"]
+
+  - id: "NFR-07"
+    category: "Privacidad y Cumplimiento Ley 1581 de 2012"
+    bounded_context: "BC-1"
+    metric: "Tasa de fuga de PII/PHI en payloads enviados a modelos GenAI externos"
+    target:
+      pii_leak_rate_percent: 0.0
+      encryption_standard: "AES-256-GCM en reposo y TLS 1.3 en tránsito"
+    measurement_method: "Suite automatizada de red-teaming con 500 historias clínicas sintéticas colombianas (cédulas, nombres, teléfonos, direcciones)"
+    bdd_scenarios: ["NFR-SC07"]
+
+  - id: "NFR-08"
+    category: "Fidelidad Normativa y Control de Alucinaciones"
+    bounded_context: "BC-3, BC-4"
+    metric: "Porcentaje de hallazgos y respuestas de glosas respaldados por CitaVerificada válida"
+    target:
+      grounded_citation_rate_min_percent: 99.5
+      ungrounded_claim_block_rate_percent: 100.0
+    measurement_method: "Evaluación automatizada en CI sobre golden dataset de 100 facturas y 50 glosas etiquetadas"
+    bdd_scenarios: ["NFR-SC08"]

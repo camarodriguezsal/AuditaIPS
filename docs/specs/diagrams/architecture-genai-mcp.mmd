@@ -1,0 +1,45 @@
+flowchart TD
+    UI["Portal Web IPS (Facturador / Auditor Médico)"] --> GW["API Gateway + Auth RBAC (TLS 1.3)"]
+
+    subgraph PRIV["Zona de Privacidad Local (Ley 1581)"]
+        ING["Servicio Ingesta BC-1"]
+        VAULT["Bóveda Pseudonimización (AES-256-GCM)"]
+        ING <--> VAULT
+    end
+
+    GW --> ING
+    ING -->|"Evento: PaqueteAnonimizadoListo"| BUS["Event Bus (Kafka / Redis Streams)"]
+
+    subgraph CORE["Core Agéntico Server-Side"]
+        ORCH["Orquestador Server-Side Agents"]
+        AG1["Agente Pre-Auditor (BC-3)"]
+        AG2["Agente Defensa de Glosas (BC-4)"]
+        GUARD["Guardrail de Citas y Anti-Alucinación"]
+        ORCH --> AG1
+        ORCH --> AG2
+        AG1 --> GUARD
+        AG2 --> GUARD
+    end
+
+    BUS --> ORCH
+
+    subgraph RAG["Motor RAG Híbrido (BC-2)"]
+        VDB["Vector DB + BM25 (Res. 2284, Manual Glosas, Contratos)"]
+        RERANK["Cross-Encoder Reranker"]
+        VDB --> RERANK
+    end
+
+    subgraph MCPS["Servidores MCP Determinísticos"]
+        MCP1["MCP RIPS Validator (JSON Schema Res. 2275)"]
+        MCP2["MCP CUPS/CIE-10 & Calculadora SOAT/ISS"]
+        MCP3["MCP Calendario Hábil CO (Ley Emiliani)"]
+    end
+
+    AG1 <--> RAG
+    AG2 <--> RAG
+    AG1 <--> MCPS
+    AG2 <--> MCPS
+    ING <--> MCP1
+
+    GUARD -->|"Dictamen / Borrador trazable"| DB["PostgreSQL (Auditoría + Expedientes + Logs)"]
+    DB --> UI

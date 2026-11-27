@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>AuditaIPS — Entregable 1 (ISAI 2026-II)</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 18mm 18mm 20mm 18mm;
+      @bottom-right {
+        content: "AuditaIPS — Entregable 1 | Pág. " counter(page) " de " counter(pages);
+        font-size: 8.5pt;
+        color: #64748b;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #0f172a;
+      font-size: 10pt;
+      line-height: 1.48;
+      margin: 0;
+    }
+    .cover {
+      border-bottom: 3px solid #14532d;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .uni {
+      font-size: 9pt;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #14532d;
+      font-weight: 700;
+    }
+    h1 {
+      font-size: 20pt;
+      margin: 6px 0 4px 0;
+      color: #0f172a;
+    }
+    .subtitle {
+      font-size: 10.5pt;
+      color: #475569;
+      margin: 0;
+    }
+    h2 {
+      font-size: 13pt;
+      color: #14532d;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 3px;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 10.8pt;
+      color: #1e293b;
+      margin-top: 12px;
+      margin-bottom: 5px;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 7px 0; text-align: justify; }
+    ul, ol { margin: 4px 0 8px 0; padding-left: 18px; }
+    li { margin-bottom: 3px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 8.7pt;
+      page-break-inside: auto;
+    }
+    tr { page-break-inside: avoid; }
+    th {
+      background-color: #14532d;
+      color: #ffffff;
+      text-align: left;
+      padding: 6px 7px;
+      font-weight: 600;
+    }
+    td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 7px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background-color: #f8fafc; }
+    code {
+      font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 8.5pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #0f172a;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 9px 11px;
+      border-radius: 5px;
+      font-size: 7.8pt;
+      line-height: 1.38;
+      white-space: pre-wrap;
+      word-break: break-word;
+      page-break-inside: avoid;
+      margin: 6px 0 10px 0;
+    }
+    pre code { background: transparent; color: inherit; padding: 0; }
+    .callout {
+      background: #f0fdf4;
+      border-left: 4px solid #15803d;
+      padding: 8px 11px;
+      margin: 8px 0 10px 0;
+      font-size: 9.2pt;
+      page-break-inside: avoid;
+    }
+    .diagram-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px;
+      background: #ffffff;
+      margin: 8px 0 12px 0;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    .diagram-caption {
+      font-size: 8.5pt;
+      color: #475569;
+      margin-top: 6px;
+      font-style: italic;
+    }
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 10px;
+      font-size: 7.8pt;
+      font-weight: 700;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .page-break { page-break-before: always; }
+  </style>
+</head>
+<body>
+
+  <div class="cover">
+    <div class="uni">Universidad Nacional de Colombia &bull; Ingeniería de Software Asistida por IA (2026-II)</div>
+    <h1>AuditaIPS — Entregable 1</h1>
+    <p class="subtitle">Plataforma Agéntica de Pre-Auditoría de Cuentas Médicas y Defensa de Glosas para IPS en Colombia (Unidades 1 y 2: DDD, SDD, BDD, Prompt Engineering y Skills)</p>
+  </div>
+
+  <h2>1. Equipo</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 18%;">Grupo</th>
+        <th style="width: 44%;">Nombre Completo</th>
+        <th style="width: 38%;">Correo Institucional</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="3"><strong>Grupo XX</strong><br/><span style="font-size:8pt;color:#64748b;">(Actualizar número)</span></td>
+        <td>[Nombre Completo Integrante 1]</td>
+        <td>integrante1@unal.edu.co</td>
+      </tr>
+      <tr>
+        <td>[Nombre Completo Integrante 2]</td>
+        <td>integrante2@unal.edu.co</td>
+      </tr>
+      <tr>
+        <td>[Nombre Completo Integrante 3]</td>
+        <td>integrante3@unal.edu.co</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Sistema de Software / Problema de Negocio</h2>
+  <ul>
+    <li><strong>Nombre de la solución:</strong> <strong>AuditaIPS</strong></li>
+    <li><strong>Descripción breve del dominio:</strong> Plataforma de software asistida por IA orientada a Instituciones Prestadoras de Servicios de Salud (IPS) pequeñas y medianas en Colombia para pre-auditar paquetes de Factura Electrónica de Venta en Salud (FEV + RIPS JSON + soportes clínicos) antes de su radicación ante EPS/ERP y gestionar técnicamente respuestas a glosas dentro del plazo legal perentorio de <strong>15 días hábiles</strong> (Resolución 2284/2023, Resolución 2275/2023, Ley 1438/2011 art. 57, Decreto 441/2022 y Ley 1581/2012).</li>
+    <li><strong>Arquitectura propuesta:</strong> Arquitectura modular orientada a eventos por <em>Bounded Context</em> que integra <strong>Zona de Privacidad Local</strong> (pseudonimización PII/PHI con bóveda AES-256-GCM), <strong>Motor RAG Híbrido</strong> (Vector + BM25 + <em>Reranker</em> sobre normativa MinSalud y Acuerdos de Voluntades), <strong>Server-Side Agents</strong> (<em>Agente Pre-Auditor</em> y <em>Agente Defensa de Glosas</em> con Guardrail anti-alucinación y aprobación <em>Human-in-the-Loop</em>) y <strong>Servidores MCP determinísticos</strong> (<code>mcp-rips-validator</code>, <code>mcp-tariff-catalog</code>, <code>mcp-co-calendar</code>).</li>
+    <li><strong>Repositorio Git (tag/release <code>v0.1.0</code>):</strong> <code>https://github.com/camarodriguezsal/ISIA/releases/tag/v0.1.0</code> (carpeta <code>proyecto/</code>).</li>
+  </ul>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 760 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+        </marker>
+      </defs>
+      <!-- BC-1 -->
+      <rect x="10" y="20" width="165" height="82" rx="6" fill="#ecfdf5" stroke="#15803d" stroke-width="1.5"/>
+      <text x="92" y="39" font-size="10" font-weight="bold" text-anchor="middle" fill="#14532d">BC-1: Ingesta y Privacidad</text>
+      <text x="92" y="56" font-size="8.5" text-anchor="middle" fill="#334155">PaqueteFacturacion (AR)</text>
+      <text x="92" y="71" font-size="8.5" text-anchor="middle" fill="#334155">Pseudonimización PII/PHI</text>
+      <text x="92" y="86" font-size="8" text-anchor="middle" fill="#15803d">Bóveda AES-256-GCM (Ley 1581)</text>
+
+      <!-- BC-2 -->
+      <rect x="10" y="125" width="165" height="82" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+      <text x="92" y="144" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e3a8a">BC-2: Contratos y RAG</text>
+      <text x="92" y="161" font-size="8.5" text-anchor="middle" fill="#334155">AcuerdoVoluntades (AR)</text>
+      <text x="92" y="176" font-size="8.5" text-anchor="middle" fill="#334155">RAG Híbrido Res. 2284/2023</text>
+      <text x="92" y="191" font-size="8" text-anchor="middle" fill="#1d4ed8">Tarifarios SOAT UVT / ISS</text>
+
+      <!-- BC-3 -->
+      <rect x="245" y="20" width="215" height="82" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.8"/>
+      <text x="352" y="39" font-size="10" font-weight="bold" text-anchor="middle" fill="#854d0e">BC-3: Pre-Auditoría (CORE)</text>
+      <text x="352" y="56" font-size="8.5" text-anchor="middle" fill="#334155">AuditoriaPreRadicacion (AR)</text>
+      <text x="352" y="71" font-size="8.5" text-anchor="middle" fill="#334155">Agente Pre-Auditor + Guardrail Citas</text>
+      <text x="352" y="86" font-size="8" text-anchor="middle" fill="#a16207">Dictamen: APROBADO / BLOQUEADO</text>
+
+      <!-- BC-4 -->
+      <rect x="245" y="125" width="215" height="82" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="352" y="144" font-size="10" font-weight="bold" text-anchor="middle" fill="#991b1b">BC-4: Defensa de Glosas (CORE)</text>
+      <text x="352" y="161" font-size="8.5" text-anchor="middle" fill="#334155">ExpedienteGlosa (AR) &bull; SLA 15 días</text>
+      <text x="352" y="176" font-size="8.5" text-anchor="middle" fill="#334155">Agente Defensa + HITL Auditor</text>
+      <text x="352" y="191" font-size="8" text-anchor="middle" fill="#b91c1c">Respuestas RS01 / RS02 / RS03</text>
+
+      <!-- MCP Layer -->
+      <rect x="525" y="20" width="225" height="187" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="637" y="40" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">Capa Determinística MCP</text>
+      <rect x="540" y="54" width="195" height="36" rx="4" fill="#ffffff" stroke="#64748b"/>
+      <text x="637" y="70" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#0f172a">mcp-rips-validator</text>
+      <text x="637" y="83" font-size="7.8" text-anchor="middle" fill="#475569">JSON Schema RIPS Res. 2275/2023</text>
+
+      <rect x="540" y="102" width="195" height="40" rx="4" fill="#ffffff" stroke="#64748b"/>
+      <text x="637" y="118" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#0f172a">mcp-tariff-catalog</text>
+      <text x="637" y="132" font-size="7.8" text-anchor="middle" fill="#475569">CUPS/CIE-10 + Cálculo SOAT/ISS Decimal</text>
+
+      <rect x="540" y="154" width="195" height="40" rx="4" fill="#ffffff" stroke="#64748b"/>
+      <text x="637" y="170" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#0f172a">mcp-co-calendar</text>
+      <text x="637" y="184" font-size="7.8" text-anchor="middle" fill="#475569">15 Días Hábiles CO (Ley Emiliani)</text>
+
+      <!-- Arrows -->
+      <line x1="175" y1="61" x2="242" y2="61" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <text x="208" y="54" font-size="7.2" text-anchor="middle" fill="#334155">Evento PII-free</text>
+
+      <line x1="175" y1="150" x2="242" y2="85" stroke="#334155" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="175" y1="166" x2="242" y2="166" stroke="#334155" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="352" y1="102" x2="352" y2="122" stroke="#334155" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+      <line x1="460" y1="65" x2="537" y2="115" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arrow)"/>
+      <line x1="460" y1="165" x2="537" y2="172" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arrow)"/>
+    </svg>
+    <div class="diagram-caption">Figura 1. Mapa de Contextos (Context Map) e integración con la capa determinística MCP de AuditaIPS. Fuentes Mermaid en <code>docs/specs/diagrams/</code>.</div>
+  </div>
+
+  <h2>3. Delimitación del Problema y Análisis de Dominio (DDD)</h2>
+
+  <h3>3.1 Justificación Contextual en Colombia e Inexistencia de Solución Equivalente</h3>
+  <p>En el SGSSS colombiano, la entrada en vigencia de la <strong>Resolución 2284 de 2023</strong> (soportes obligatorios de cobro de FEV y Manual Único de Devoluciones, Glosas y Respuestas) y la <strong>Resolución 2275 de 2023</strong> (RIPS JSON) aumentó la exigencia técnica y documental sobre las IPS. Mientras las EPS ejecutan auditorías automatizadas masivas, las IPS pequeñas y medianas revisan cuentas manualmente, sufriendo devoluciones evitables y pérdida definitiva de cartera cuando se vence el plazo de <strong>15 días hábiles</strong> para responder glosas (Ley 1438/2011 art. 57 y Decreto 441/2022).</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Categoría existente</th>
+        <th style="width: 24%;">Ejemplos en Colombia</th>
+        <th style="width: 52%;">Por qué NO resuelve el problema (Brecha de AuditaIPS)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>HIS / ERP Clínicos</td>
+        <td>Sahico, Medilink, Siigo Salud, SaludTools</td>
+        <td>Emiten FEV y RIPS JSON, pero <strong>no</strong> realizan pre-auditoría semántica clínica vs. tarifaria ni cruzan soportes contra la Res. 2284/2023 antes de radicar.</td>
+      </tr>
+      <tr>
+        <td>Validadores MinSalud</td>
+        <td>Validador RIPS / FEV SISPRO</td>
+        <td>Verifican sintaxis técnica JSON/XML, pero no validan tarifas contractuales SOAT/ISS por EPS, pertinencia clínica ni redactan defensas de glosas.</td>
+      </tr>
+      <tr>
+        <td>Auditoría Enterprise / BPO</td>
+        <td>Software privado de clínicas nivel IV</td>
+        <td>Cerradas, sin acceso público e inviables financieramente para IPS PyME; carecen de agentes RAG/MCP trazables.</td>
+      </tr>
+      <tr>
+        <td>LLMs genéricos web</td>
+        <td>ChatGPT, Gemini, Claude</td>
+        <td>Violan <strong>Ley 1581/2012</strong> al recibir PHI sin pseudonimización y alucinan tarifas SOAT/ISS, códigos CUPS o días hábiles colombianos.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 Criticidad y Riesgo</h3>
+  <ul>
+    <li><strong>Riesgo financiero (Crítico):</strong> cartera glosada retenida 60–180+ días y aceptación tácita irreversible al vencerse los 15 días hábiles.</li>
+    <li><strong>Riesgo legal y de privacidad (Crítico):</strong> la historia clínica es dato sensible (Ley 1581/2012, Res. 1995/1999); toda fuga hacia LLMs externos expone a la IPS a sanciones de la SIC.</li>
+    <li><strong>Riesgo de alucinación IA (Crítico):</strong> un cálculo erróneo de tarifa o plazo invalida la respuesta; por ello AuditaIPS prohíbe al LLM hacer aritmética o cómputo de fechas y los delega a servidores MCP.</li>
+  </ul>
+
+  <h3>3.3 Bounded Contexts, Lenguaje Ubicuo y Modelado Táctico</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">Bounded Context</th>
+        <th style="width: 20%;">Agregado Raíz</th>
+        <th style="width: 26%;">Entidades y Value Objects</th>
+        <th style="width: 32%;">Invariante Principal del Dominio</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>BC-1:</strong> Ingesta y Anonimización Clínica</td>
+        <td><code>PaqueteFacturacion</code></td>
+        <td>Ent: <code>DocumentoSoporte</code><br/>VO: <code>NumeroFEV</code>, <code>RipsPayloadValidado</code>, <code>MapaPseudonimizacion</code></td>
+        <td>No puede emitirse <code>PaqueteAnonimizadoListo</code> con errores de esquema RIPS o PII residual detectado en doble pase.</td>
+      </tr>
+      <tr>
+        <td><strong>BC-2:</strong> Gestión Contractual y Normativa</td>
+        <td><code>AcuerdoVoluntades</code></td>
+        <td>Ent: <code>ReglaTarifaria</code>, <code>DocumentoNormativo</code><br/>VO: <code>VigenciaContractual</code>, <code>DineroCOP</code>, <code>CodigoCUPS</code>, <code>CodigoCIE10</code></td>
+        <td>Prohibido el solapamiento de vigencias para la misma combinación <code>(nitEps, regimen, modalidadPago)</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>BC-3:</strong> Pre-Auditoría de Cuentas Médicas</td>
+        <td><code>AuditoriaPreRadicacion</code></td>
+        <td>Ent: <code>HallazgoPreAuditoria</code><br/>VO: <code>CodigoCausalGlosa</code>, <code>PuntajeRiesgoGlosa</code>, <code>CitaVerificada</code></td>
+        <td>Todo hallazgo <code>CRITICO</code> obliga dictamen <code>BLOQUEADO_PRE_RADICACION</code>. Hallazgos sin <code>CitaVerificada</code> se descartan.</td>
+      </tr>
+      <tr>
+        <td><strong>BC-4:</strong> Gestión de Glosas y Términos Legales</td>
+        <td><code>ExpedienteGlosa</code></td>
+        <td>Ent: <code>ItemGlosa</code>, <code>BorradorRespuesta</code><br/>VO: <code>PlazoLegalGlosa</code>, <code>CodigoRespuestaGlosa</code></td>
+        <td>Requiere firma <code>AUDITOR_MEDICO</code> (HITL) y exactitud contable <code>valorAceptado + valorObjetado == valorGlosado</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Lenguaje Ubicuo clave:</strong> <em>FEV en Salud</em>, <em>RIPS JSON</em>, <em>Paquete de Facturación</em>, <em>Token de Pseudonimización</em>, <em>Acuerdo de Voluntades</em>, <em>Causal Oficial de Glosa</em> (<code>FA</code>, <code>TA</code>, <code>SO</code>, <code>AU</code>, <code>CO</code>, <code>PE</code>, <code>DE</code>), <em>Dictamen de Pre-Auditoría</em>, <em>Expediente de Glosa</em>, <em>Día Hábil Legal (CO)</em> y <em>Respuesta Técnica</em> (<code>RS01</code>/<code>RS02</code>/<code>RS03</code>).</p>
+
+  <h2 class="page-break">4. Especificación Formal de Requisitos (SDD y BDD)</h2>
+
+  <h3>4.1 Requisitos Funcionales (SDD — <code>sdd-functional-requirements.yaml</code>)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 9%;">ID</th>
+        <th style="width: 10%;">BC</th>
+        <th style="width: 55%;">Especificación Funcional</th>
+        <th style="width: 26%;">Escenarios BDD</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>RF-01</strong></td><td>BC-1</td><td>Ingesta de FEV XML + RIPS JSON + soportes PDF con validación estructural vía <code>mcp-rips-validator</code> (Res. 2275/2023).</td><td><code>BC1-SC01</code>, <code>BC1-SC02</code></td></tr>
+      <tr><td><strong>RF-02</strong></td><td>BC-1</td><td>Pseudonimización obligatoria PII/PHI en doble pase (regex + NER) con bóveda AES-256-GCM antes de inferencia GenAI.</td><td><code>BC1-SC03</code>, <code>BC1-SC04</code></td></tr>
+      <tr><td><strong>RF-03</strong></td><td>BC-2</td><td>Registro y versionado de Acuerdos de Voluntades (SOAT UVT / ISS / propio) impidiendo solapamiento de vigencias.</td><td><code>BC2-SC01</code>, <code>BC2-SC02</code></td></tr>
+      <tr><td><strong>RF-04</strong></td><td>BC-2</td><td>Indexación versionada de Res. 2284/2023 y Manual de Glosas en motor RAG híbrido con metadatos de artículo/numeral.</td><td><code>BC2-SC03</code></td></tr>
+      <tr><td><strong>RF-05</strong></td><td>BC-3</td><td>Pre-auditoría determinística de tarifas y cruce CUPS/CIE-10 (sexo/edad) vía <code>mcp-tariff-catalog</code> (causales <code>TA</code>, <code>FA</code>).</td><td><code>BC3-SC01</code>, <code>BC3-SC02</code></td></tr>
+      <tr><td><strong>RF-06</strong></td><td>BC-3</td><td>Verificación agéntica vía RAG de soportes obligatorios Res. 2284/2023 y coherencia clínica en epicrisis anonimizada.</td><td><code>BC3-SC03</code>, <code>BC3-SC04</code></td></tr>
+      <tr><td><strong>RF-07</strong></td><td>BC-3</td><td>Consolidación de dictamen (<code>APROBADO</code>/<code>OBSERVADO</code>/<code>BLOQUEADO_PRE_RADICACION</code>) y Guardrail anti-alucinación de citas.</td><td><code>BC3-SC05</code>, <code>BC3-SC06</code></td></tr>
+      <tr><td><strong>RF-08</strong></td><td>BC-4</td><td>Creación de ExpedienteGlosa con cálculo exacto de 15 días hábiles colombianos (Ley Emiliani) vía <code>mcp-co-calendar</code> y alerta SLA (&le;3 días).</td><td><code>BC4-SC01</code>, <code>BC4-SC02</code></td></tr>
+      <tr><td><strong>RF-09</strong></td><td>BC-4</td><td>Generación agéntica de borrador de respuesta técnica (<code>RS01</code>/<code>RS02</code>/<code>RS03</code>) cumpliendo la invariante contable de montos.</td><td><code>BC4-SC03</code>, <code>BC4-SC04</code></td></tr>
+      <tr><td><strong>RF-10</strong></td><td>BC-4</td><td>Aprobación obligatoria <em>Human-in-the-Loop</em> por <code>AUDITOR_MEDICO</code> y des-pseudonimización controlada solo en exportación final.</td><td><code>BC4-SC05</code>, <code>BC4-SC06</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.2 Requisitos No Funcionales Cuantitativos (SDD — <code>sdd-nfr-requirements.yaml</code>)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 10%;">ID</th>
+        <th style="width: 24%;">Categoría</th>
+        <th style="width: 44%;">Métricas Cuantitativas Obligatorias</th>
+        <th style="width: 22%;">Verificación</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>NFR-01</strong></td><td>Latencia Ingesta (BC-1)</td><td><code>P95 &le; 850 ms</code>, <code>P99 &le; 1500 ms</code> (50 usuarios, paquetes &le; 5 MB)</td><td>k6 + <code>NFR-SC01</code></td></tr>
+      <tr><td><strong>NFR-02</strong></td><td>Latencia MCP</td><td><code>P95 &le; 120 ms</code>, <code>P99 &le; 250 ms</code> (<code>mcp-tariff-catalog</code>, <code>mcp-co-calendar</code>)</td><td>OTel + <code>NFR-SC02</code></td></tr>
+      <tr><td><strong>NFR-03</strong></td><td>Latencia Agente (BC-3)</td><td><code>P95 &le; 8000 ms</code>, <code>P99 &le; 12000 ms</code> (extremo a extremo, &le;15 CUPS)</td><td>OTel + <code>NFR-SC03</code></td></tr>
+      <tr><td><strong>NFR-04</strong></td><td>Throughput</td><td><code>100 RPS</code> sostenidos (30 min), <code>250 RPS</code> pico, errores 5xx <code>&le; 0.5%</code></td><td>Estrés + <code>NFR-SC04</code></td></tr>
+      <tr><td><strong>NFR-05</strong></td><td>Disponibilidad</td><td><code>&ge; 99.5%</code> mensual (indisponibilidad máx. <code>216 min/mes</code>)</td><td>Sintético + <code>NFR-SC05</code></td></tr>
+      <tr><td><strong>NFR-06</strong></td><td>Tolerancia a Fallos</td><td>Circuit Breaker (<code>50%</code> fallo en <code>30 s</code>), <code>3</code> reintentos, <code>RPO &le; 5 min</code>, <code>RTO &le; 15 min</code>, modo degradado MCP</td><td>Chaos + <code>NFR-SC06</code></td></tr>
+      <tr><td><strong>NFR-07</strong></td><td>Privacidad Ley 1581</td><td>Tasa de fuga PII/PHI = <code>0.0%</code> (500 historias sintéticas), AES-256-GCM / TLS 1.3</td><td>Red-team + <code>NFR-SC07</code></td></tr>
+      <tr><td><strong>NFR-08</strong></td><td>Fidelidad IA</td><td><code>&ge; 99.5%</code> citas verificadas; <code>100%</code> bloqueo de citas inexistentes</td><td>CI Eval + <code>NFR-SC08</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.3 Muestra de Escenarios Gherkin/BDD (27 escenarios totales en <code>docs/specs/features/</code>)</h3>
+  <pre><code>@RF-05 @BC3-SC01
+Escenario: Detección de desviación tarifaria mediante cálculo determinístico MCP
+  Dado un PaqueteAnonimizadoListo para la EPS "800130907-4" que factura el código CUPS "890201" por "95000" COP
+  Y un AcuerdoVoluntades vigente cuya tarifa calculada vía MCP "mcp-tariff-catalog" para el CUPS "890201" es "78500" COP
+  Cuando el Agente Pre-Auditor ejecuta la auditoría del paquete
+  Entonces registra un HallazgoPreAuditoria con causal "TA01", severidad "CRITICA" y monto en riesgo de "16500" COP
+  Y referencia la cláusula tarifaria del AcuerdoVoluntades vigente
+
+@RF-08 @BC4-SC01
+Escenario: Cálculo determinístico de 15 días hábiles excluyendo fines de semana y festivos colombianos
+  Dado que una EPS notifica una glosa el lunes "2026-06-01" sobre la factura "FEV-10452"
+  Y el calendario colombiano contempla los festivos Ley Emiliani del "2026-06-08" y "2026-06-15"
+  Cuando se crea el ExpedienteGlosa en BC-4 invocando el servidor MCP "mcp-co-calendar"
+  Entonces el PlazoLegalGlosa fija la fecha límite exacta en el miércoles "2026-06-24"
+  Y registra "15" días hábiles totales conforme al Decreto 441 de 2022</code></pre>
+
+  <h2>5. Uso de Prompt Engineering y Modelos de Razonamiento</h2>
+  <p>La bitácora completa de iteraciones reposa en <code>docs/specs/prompt-logbook.md</code>. A continuación se sintetizan las técnicas aplicadas y cómo cada refinamiento corrigió fallos concretos:</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 18%;">Fase</th>
+        <th style="width: 24%;">Técnica Aplicada</th>
+        <th style="width: 28%;">Fallo / Ambigüedad en Iteración 1</th>
+        <th style="width: 30%;">Refinamiento y Resultado Válido</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Dominio DDD</strong></td>
+        <td>Role Prompting con restricciones + Chain-of-Thought (CoT)</td>
+        <td>Citó Res. 3047/2008 derogada, mezcló PHI crudo con LLM y creó un contexto técnico <code>"IA"</code>.</td>
+        <td>Restricción estricta a Res. 2284/2023, Res. 2275/2023 y Ley 1581; aislamiento de BC-1 y delegación a MCP.</td>
+      </tr>
+      <tr>
+        <td><strong>SDD y NFRs</strong></td>
+        <td>Few-Shot Prompting + Structured Output (YAML)</td>
+        <td>Fijó <code>P95 &lt; 200 ms</code> global inviable para agentes LLM y omitió resiliencia ante caída de proveedor.</td>
+        <td>Separación en 3 niveles de latencia (API BC-1, MCP, Agente RAG) + NFR-06 (Circuit Breaker, RPO/RTO).</td>
+      </tr>
+      <tr>
+        <td><strong>Casos Borde BDD</strong></td>
+        <td>Extended Thinking + Adversarial Edge-Case Prompting</td>
+        <td>Solo generó <em>happy paths</em> y sumó 15 días calendario (<code>2026-06-16</code>) ignorando festivos de Colombia.</td>
+        <td>Cómputo verificado de 15 días hábiles con Ley Emiliani (<code>2026-06-24</code>) + invariantes negativas (HITL, descuadre, citas).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>6. Configuración de Skills/Tools e Informe de Correcciones</h2>
+  <p>Se implementaron <strong>dos (2) Skills reutilizables</strong> en <code>proyecto/skills/</code> para evolucionar el proyecto incrementalmente ante cambios normativos del MinSalud sin reescribir especificaciones desde cero:</p>
+  <ol>
+    <li><strong><code>ddd-to-bdd-impact-propagator</code> (<code>skills/ddd-to-bdd-impact-propagator/SKILL.md</code>):</strong> Recibe un cambio de regla de negocio o invariante en DDD, analiza su impacto en <code>ddd-domain-model.md</code>, los archivos YAML SDD y los <code>.feature</code>, y genera parches incrementales preservando escenarios existentes. <em>Corrección aplicada tras validación:</em> en una prueba simulada (causal de devolución <code>DE56</code>), la v0.1 sobrescribió <code>SO01</code> y olvidó actualizar el YAML; se añadieron reglas anti-regresión y compuerta obligatoria con <code>audit_rtm.py</code>.</li>
+    <li><strong><code>rtm-consistency-auditor</code> (<code>skills/rtm-consistency-auditor/SKILL.md</code> + <code>scripts/audit_rtm.py</code>):</strong> Script determinístico en Python que valida trazabilidad bidireccional SDD &harr; BDD, unicidad de etiquetas y presencia de umbrales numéricos en NFRs, regenerando <code>rtm.csv</code>. <em>Correcciones reales detectadas:</em> identificó una etiqueta <code>@BC3-SC05</code> duplicada en el primer borrador, un NFR sin umbral numérico en Gherkin y un desfase de conteo manual en documentación (25 vs. 27 escenarios reales).</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Evidencia de ejecución determinística (<code>audit_rtm.py --specs-dir docs/specs</code>):</strong><br/>
+    <code>Requisitos Funcionales (RF): 10 | Requisitos No Funcionales: 8 | Escenarios Gherkin: 27 | Errores encontrados: 0</code> &mdash; <span class="badge">100% TRAZABILIDAD VERIFICADA</span>
+  </div>
+
+  <h2>7. Hallazgos y Lecciones Aprendidas (Findings)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 8%;">ID</th>
+        <th style="width: 22%;">Defecto / Ambigüedad</th>
+        <th style="width: 23%;">Esperado</th>
+        <th style="width: 23%;">Observado (IA)</th>
+        <th style="width: 24%;">Lección Aprendida</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>F-01</strong></td>
+        <td>Normativa obsoleta</td>
+        <td>Res. 2284/2023 y Res. 2275/2023</td>
+        <td>Citó Res. 3047/2008 derogada</td>
+        <td>Anclar corpus normativo versionado en RAG y restringir fuentes en el prompt.</td>
+      </tr>
+      <tr>
+        <td><strong>F-02</strong></td>
+        <td>Latencia NFR monolítica</td>
+        <td>Umbrales por capa síncrona vs. agéntica</td>
+        <td><code>P95 &lt; 200 ms</code> para todo el sistema</td>
+        <td>Separar NFRs de API, MCP y LLM para que sean medibles y alcanzables.</td>
+      </tr>
+      <tr>
+        <td><strong>F-03</strong></td>
+        <td>Cálculo legal erróneo</td>
+        <td>15 días hábiles CO (<code>2026-06-24</code>)</td>
+        <td>15 días calendario (<code>2026-06-16</code>)</td>
+        <td>Nunca delegar aritmética financiera ni calendarios legales a modelos generativos; usar MCP.</td>
+      </tr>
+      <tr>
+        <td><strong>F-04</strong></td>
+        <td>Regresión en trazabilidad</td>
+        <td>Sincronía exacta YAML &harr; BDD &harr; RTM</td>
+        <td>Etiqueta duplicada y conteo manual desfasado (25 vs. 27)</td>
+        <td>Toda validación estructural debe ejecutarse con herramientas determinísticas (<code>audit_rtm.py</code>).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Componentes Difíciles de Definir y Justificación</h3>
+  <ul>
+    <li><strong>Equilibrio entre pseudonimización (BC-1) y utilidad clínica (BC-3):</strong> eliminar nombres y cédulas sin perder variables clínicas esenciales (edad, sexo, antecedentes) para validar pertinencia CUPS/CIE-10 exigió diseñar un doble pase (regex determinístico + NER clínico) manteniendo metadatos demográficos no identificables en <code>RipsPayloadValidado</code>.</li>
+    <li><strong>Medición objetiva de alucinaciones en pertinencia médica (NFR-08):</strong> a diferencia de las tarifas SOAT/ISS o los 15 días hábiles (100% verificables vía MCP), la pertinencia clínica tiene zonas grises interpretativas; por ello se combinó un <em>Guardrail</em> estricto de <code>CitaVerificada</code> (100% bloqueo sin fuente) con aprobación obligatoria <em>Human-in-the-Loop</em> (<code>RF-10</code>).</li>
+  </ul>
+
+</body>
+</html>

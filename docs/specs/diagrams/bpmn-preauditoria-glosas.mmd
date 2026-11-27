@@ -1,0 +1,18 @@
+flowchart TD
+    START(("Inicio: Facturador carga FEV + RIPS + Soportes")) --> V1["BC-1: Validar esquema RIPS JSON vía MCP"]
+    V1 --> G1{"¿Esquema RIPS válido?"}
+    G1 -- "No" --> ERR1["Retornar errores estructurales al facturador"] --> END1(("Fin: Corrección en HIS"))
+    G1 -- "Sí" --> ANON["BC-1: Pseudonimizar PII/PHI y guardar mapa en Bóveda"]
+    ANON --> AUDIT["BC-3: Agente Pre-Auditor cruza RIPS, soportes, RAG Res. 2284 y MCP Tarifas"]
+    AUDIT --> G2{"¿Hallazgos críticos detectados?"}
+    G2 -- "Sí" --> BLK["Emitir Dictamen BLOQUEADO_PRE_RADICACION con acciones correctivas"] --> END2(("Fin: IPS corrige antes de radicar"))
+    G2 -- "No" --> OK["Emitir Dictamen APROBADO / OBSERVADO y habilitar radicación EPS"]
+    OK --> RAD["IPS radica paquete ante EPS"]
+    RAD --> G3{"¿EPS formula glosa en 20 días hábiles?"}
+    G3 -- "No" --> END3(("Fin: Factura aceptada para pago"))
+    G3 -- "Sí" --> GLOSA["BC-4: Crear ExpedienteGlosa y calcular 15 días hábiles vía MCP"]
+    GLOSA --> DRAFT["BC-4: Agente Defensa redacta respuesta técnica con citas RAG y cálculo MCP"]
+    DRAFT --> HITL{"Revisión y aprobación por Auditor Médico"}
+    HITL -- "Ajustar" --> DRAFT
+    HITL -- "Aprobar" --> SEND["Registrar firma, des-pseudonimizar localmente y exportar respuesta oficial"]
+    SEND --> END4(("Fin: Respuesta radicada dentro del SLA legal"))

@@ -1,0 +1,36 @@
+flowchart LR
+    subgraph BC1["BC-1: Ingesta y Anonimización Clínica"]
+        A1["PaqueteFacturacion (AR)"]
+        A2["Motor Pseudonimización PII/PHI"]
+    end
+
+    subgraph BC2["BC-2: Gestión Contractual y Normativa"]
+        B1["AcuerdoVoluntades (AR)"]
+        B2["Corpus RAG Res. 2284/2023 y Catálogos"]
+    end
+
+    subgraph BC3["BC-3: Pre-Auditoría de Cuentas Médicas (Core)"]
+        C1["AuditoriaPreRadicacion (AR)"]
+        C2["Agente Pre-Auditor"]
+    end
+
+    subgraph BC4["BC-4: Gestión de Glosas y Términos Legales (Core)"]
+        D1["ExpedienteGlosa (AR)"]
+        D2["Agente Defensa de Glosas"]
+    end
+
+    subgraph MCP["Capa Determinística MCP"]
+        M1["MCP Validador RIPS JSON"]
+        M2["MCP Catálogos CUPS/CIE-10 y Tarifas SOAT/ISS"]
+        M3["MCP Calendario Días Hábiles CO"]
+    end
+
+    BC1 -->|"Published Language: PaqueteAnonimizadoListo"| BC3
+    BC2 -->|"Customer-Supplier + ACL: Tarifas y Normativa"| BC3
+    BC2 -->|"Customer-Supplier + ACL: Cláusulas y Res. 2284"| BC4
+    BC3 -->|"Published Language: DictamenPreAuditoriaEmitido"| BC4
+
+    BC1 -.->|"Validación esquema"| M1
+    BC3 -.->|"Cálculo tarifario y códigos"| M2
+    BC4 -.->|"Cálculo 15 días hábiles"| M3
+    BC4 -.->|"Verificación tarifaria"| M2

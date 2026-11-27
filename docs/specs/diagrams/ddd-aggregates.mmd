@@ -1,0 +1,74 @@
+classDiagram
+    class PaqueteFacturacion {
+        +UUID paqueteId
+        +NumeroFEV numeroFev
+        +RipsPayloadValidado rips
+        +EstadoPaquete estado
+        +validarIntegridad()
+        +pseudonimizar()
+    }
+    class DocumentoSoporte {
+        +UUID documentoId
+        +TipoSoporte tipo
+        +String hashSha256
+        +Boolean anonimizado
+    }
+    PaqueteFacturacion "1" *-- "1..*" DocumentoSoporte
+
+    class AcuerdoVoluntades {
+        +UUID acuerdoId
+        +String nitEps
+        +VigenciaContractual vigencia
+        +ManualTarifario manualBase
+        +obtenerTarifa(CodigoCUPS) DineroCOP
+    }
+    class ReglaTarifaria {
+        +UUID reglaId
+        +CodigoCUPS cups
+        +Decimal porcentajeAjuste
+        +DineroCOP valorPactado
+    }
+    AcuerdoVoluntades "1" *-- "1..*" ReglaTarifaria
+
+    class AuditoriaPreRadicacion {
+        +UUID auditoriaId
+        +UUID paqueteId
+        +UUID acuerdoId
+        +PuntajeRiesgoGlosa puntajeRiesgo
+        +DictamenEstado dictamen
+        +agregarHallazgo(HallazgoPreAuditoria)
+        +emitirDictamen()
+    }
+    class HallazgoPreAuditoria {
+        +UUID hallazgoId
+        +CodigoCausalGlosa causal
+        +Severidad severidad
+        +DineroCOP montoEnRiesgo
+        +CitaVerificada cita
+    }
+    AuditoriaPreRadicacion "1" *-- "0..*" HallazgoPreAuditoria
+
+    class ExpedienteGlosa {
+        +UUID expedienteId
+        +NumeroFEV numeroFev
+        +PlazoLegalGlosa plazoLegal
+        +EstadoExpediente estado
+        +registrarRespuesta(BorradorRespuesta)
+        +aprobarYEnviar(UUID auditorId)
+    }
+    class ItemGlosa {
+        +UUID itemId
+        +CodigoCausalGlosa causal
+        +DineroCOP valorGlosado
+        +DineroCOP valorAceptado
+        +DineroCOP valorObjetado
+        +CodigoRespuestaGlosa codigoRespuesta
+    }
+    class BorradorRespuesta {
+        +UUID borradorId
+        +Int version
+        +String textoTecnico
+        +EstadoRevision estadoRevision
+    }
+    ExpedienteGlosa "1" *-- "1..*" ItemGlosa
+    ExpedienteGlosa "1" *-- "0..*" BorradorRespuesta

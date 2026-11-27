@@ -1,0 +1,137 @@
+spec_version: "1.0.0"
+system: "AuditaIPS"
+methodology: "Spec-Driven Development (SDD)"
+normative_baseline:
+  - "Resolución 2284 de 2023 (MinSalud)"
+  - "Resolución 2275 de 2023 (RIPS JSON)"
+  - "Ley 1438 de 2011 art. 57 / Decreto 441 de 2022"
+  - "Ley 1581 de 2012 (Protección de Datos Personales)"
+
+functional_requirements:
+  - id: "RF-01"
+    title: "Ingesta y validación estructural de paquete FEV + RIPS JSON"
+    bounded_context: "BC-1"
+    aggregate: "PaqueteFacturacion"
+    priority: "CRITICA"
+    description: >
+      El sistema debe permitir cargar un paquete de facturación compuesto por FEV XML,
+      archivo RIPS JSON y soportes clínicos PDF, validando automáticamente el esquema RIPS
+      contra la Resolución 2275 de 2023 mediante el servidor MCP mcp-rips-validator antes
+      de aceptar el paquete para auditoría.
+    mcp_tools: ["mcp-rips-validator"]
+    bdd_scenarios: ["BC1-SC01", "BC1-SC02"]
+
+  - id: "RF-02"
+    title: "Pseudonimización obligatoria PII/PHI previa a inferencia GenAI"
+    bounded_context: "BC-1"
+    aggregate: "PaqueteFacturacion"
+    priority: "CRITICA"
+    description: >
+      Antes de publicar el evento PaqueteAnonimizadoListo hacia BC-3, el sistema debe detectar
+      y reemplazar todo dato identificable (nombres, cédula, teléfono, dirección, número de
+      historia clínica) por tokens opacos almacenados en bóveda cifrada AES-256-GCM,
+      bloqueando el flujo si el verificador de segundo pase detecta fuga residual.
+    mcp_tools: []
+    bdd_scenarios: ["BC1-SC03", "BC1-SC04"]
+
+  - id: "RF-03"
+    title: "Gestión y validación de vigencias en Acuerdos de Voluntades IPS-EPS"
+    bounded_context: "BC-2"
+    aggregate: "AcuerdoVoluntades"
+    priority: "ALTA"
+    description: >
+      El sistema debe registrar y versionar Acuerdos de Voluntades por NIT de EPS, régimen
+      (Contributivo/Subsidiado) y manual tarifario (SOAT en UVT, ISS 2001 o propio),
+      impidiendo el registro de vigencias solapadas para una misma combinación contractual.
+    mcp_tools: ["mcp-tariff-catalog"]
+    bdd_scenarios: ["BC2-SC01", "BC2-SC02"]
+
+  - id: "RF-04"
+    title: "Indexación versionada de normativa MinSalud en motor RAG"
+    bounded_context: "BC-2"
+    aggregate: "AcuerdoVoluntades"
+    priority: "ALTA"
+    description: >
+      El sistema debe indexar resoluciones vigentes (Res. 2284/2023, Manual Único de Glosas)
+      y anexos contractuales con metadatos de artículo, numeral y fecha de vigencia,
+      permitiendo consultas RAG híbridas con trazabilidad exacta de fuente.
+    mcp_tools: []
+    bdd_scenarios: ["BC2-SC03"]
+
+  - id: "RF-05"
+    title: "Pre-auditoría determinística de tarifas SOAT/ISS y códigos CUPS/CIE-10"
+    bounded_context: "BC-3"
+    aggregate: "AuditoriaPreRadicacion"
+    priority: "CRITICA"
+    description: >
+      El Agente Pre-Auditor debe validar cada procedimiento facturado contra el catálogo
+      CUPS/CIE-10 y calcular la tarifa esperada según el Acuerdo de Voluntades vigente
+      exclusivamente vía mcp-tariff-catalog, reportando hallazgo causal TA cuando exista
+      desviación en COP respecto al valor facturado.
+    mcp_tools: ["mcp-tariff-catalog"]
+    bdd_scenarios: ["BC3-SC01", "BC3-SC02"]
+
+  - id: "RF-06"
+    title: "Verificación agéntica de soportes obligatorios y pertinencia clínica (Res. 2284)"
+    bounded_context: "BC-3"
+    aggregate: "AuditoriaPreRadicacion"
+    priority: "CRITICA"
+    description: >
+      El Agente Pre-Auditor debe verificar mediante RAG sobre la Res. 2284/2023 que el
+      paquete incluya todos los soportes obligatorios según modalidad de atención (consulta,
+      urgencias, cirugía, ayudas diagnósticas) y que exista coherencia clínica entre el
+      diagnóstico CIE-10, la nota de epicrisis pseudonimizada y el procedimiento CUPS.
+    mcp_tools: ["mcp-tariff-catalog"]
+    bdd_scenarios: ["BC3-SC03", "BC3-SC04"]
+
+  - id: "RF-07"
+    title: "Emisión de Dictamen de Pre-Auditoría con Guardrail anti-alucinación"
+    bounded_context: "BC-3"
+    aggregate: "AuditoriaPreRadicacion"
+    priority: "CRITICA"
+    description: >
+      El sistema debe consolidar los hallazgos en un puntaje de riesgo (0-100) y emitir
+      dictamen APROBADO, OBSERVADO o BLOQUEADO_PRE_RADICACION (obligatorio si existe
+      al menos un hallazgo de severidad CRITICA). Ningún hallazgo podrá publicarse sin
+      una CitaVerificada existente en el índice RAG o resultado MCP.
+    mcp_tools: []
+    bdd_scenarios: ["BC3-SC05", "BC3-SC06"]
+
+  - id: "RF-08"
+    title: "Radicación de Expediente de Glosa y cálculo de 15 días hábiles colombianos"
+    bounded_context: "BC-4"
+    aggregate: "ExpedienteGlosa"
+    priority: "CRITICA"
+    description: >
+      Al registrar una glosa notificada por una EPS, el sistema debe calcular la fecha límite
+      legal de 15 días hábiles excluyendo sábados, domingos y festivos colombianos (Ley
+      Emiliani) mediante mcp-co-calendar y generar alertas automáticas cuando resten 3 días
+      hábiles o menos.
+    mcp_tools: ["mcp-co-calendar"]
+    bdd_scenarios: ["BC4-SC01", "BC4-SC02"]
+
+  - id: "RF-09"
+    title: "Generación agéntica de borrador de respuesta técnica a glosa"
+    bounded_context: "BC-4"
+    aggregate: "ExpedienteGlosa"
+    priority: "ALTA"
+    description: >
+      El Agente Defensa de Glosas debe generar un borrador estructurado de respuesta
+      (RS01 aceptada, RS02 parcialmente aceptada o RS03 objetada) cruzando el dictamen
+      previo de BC-3, el Acuerdo de Voluntades y la Res. 2284/2023, validando la invariante
+      contable valorAceptado + valorObjetado == valorGlosado.
+    mcp_tools: ["mcp-tariff-catalog"]
+    bdd_scenarios: ["BC4-SC03", "BC4-SC04"]
+
+  - id: "RF-10"
+    title: "Aprobación Human-in-the-Loop y exportación des-pseudonimizada controlada"
+    bounded_context: "BC-4"
+    aggregate: "ExpedienteGlosa"
+    priority: "CRITICA"
+    description: >
+      El sistema debe exigir aprobación explícita y firma auditable de un usuario con rol
+      AUDITOR_MEDICO antes de marcar un ExpedienteGlosa como ENVIADA_A_EPS y ejecutar la
+      des-pseudonimización controlada únicamente en el paso final de generación del documento
+      oficial de respuesta.
+    mcp_tools: []
+    bdd_scenarios: ["BC4-SC05", "BC4-SC06"]
