@@ -21,7 +21,7 @@
   - **Motor RAG Híbrido (BC-2):** búsqueda vectorial + BM25 + *reranking* sobre Res. 2284/2023, Manual Único de Glosas y Acuerdos de Voluntades.
   - **Server-Side Agents (BC-3 y BC-4):** *Agente Pre-Auditor* y *Agente Defensa de Glosas* gobernados por un *Guardrail* anti-alucinación y flujo *Human-in-the-Loop (HITL)*.
   - **Servidores MCP Determinísticos:** `mcp-rips-validator` (esquema RIPS JSON), `mcp-tariff-catalog` (CUPS/CIE-10 y cálculo aritmético decimal SOAT UVT/ISS) y `mcp-co-calendar` (cómputo exacto de 15 días hábiles colombianos con Ley Emiliani).
-- **Repositorio Git (tag/release `v0.1.0`):** `https://github.com/camarodriguezsal/ISIA/releases/tag/v0.1.0` *(carpeta `proyecto/` — actualizar si se publica en repositorio dedicado)*.
+- **Repositorio Git (tag/release `v0.1.0`):** `[URL oficial del repositorio Git en el tag/release v0.1.0]` *(actualizar antes de compilar el PDF final)*.
 
 ---
 
@@ -45,7 +45,7 @@ Las IPS pequeñas y medianas en Colombia enfrentan auditorías automatizadas mas
 - **BC-3: Pre-Auditoría de Cuentas Médicas** (*Core*) — Agregado Raíz: `AuditoriaPreRadicacion`; Entidad: `HallazgoPreAuditoria`; VOs: `CodigoCausalGlosa`, `PuntajeRiesgoGlosa`, `CitaVerificada`.
 - **BC-4: Gestión de Glosas y Términos Legales** (*Core*) — Agregado Raíz: `ExpedienteGlosa`; Entidades: `ItemGlosa`, `BorradorRespuesta`; VOs: `PlazoLegalGlosa`, `CodigoRespuestaGlosa`.
 
-*(Ver detalle completo del Lenguaje Ubicuo, invariantes y diagramas Mermaid en `proyecto/docs/specs/ddd-domain-model.md` y `proyecto/docs/specs/diagrams/`.)*
+*(Ver detalle completo del Lenguaje Ubicuo, invariantes y diagramas Mermaid en `docs/specs/ddd-domain-model.md` y `docs/specs/diagrams/`.)*
 
 ---
 
@@ -76,21 +76,21 @@ Las IPS pequeñas y medianas en Colombia enfrentan auditorías automatizadas mas
 | **NFR-08** | Fidelidad IA / Guardrail | `>= 99.5%` citas verificadas; `100%` bloqueo de afirmaciones sin sustento |
 
 ### 4.3 Escenarios BDD (Gherkin)
-Se especificaron **27 escenarios Gherkin** verificables (`Given-When-Then`) en `proyecto/docs/specs/features/`, cubriendo el 100% de los 10 RF y 8 NFR (trazabilidad validada en `rtm.csv` y `rtm.md`).
+Se especificaron **27 escenarios Gherkin** verificables (`Given-When-Then`) en `docs/specs/features/`, cubriendo el 100% de los 10 RF y 8 NFR (trazabilidad validada en `docs/specs/rtm.csv` y `docs/specs/rtm.md`).
 
 ---
 
 ## 5. Uso de Prompt Engineering y Modelos de Razonamiento
-1. **Role Prompting + Chain-of-Thought (DDD):** Corrigió alucinación normativa inicial (Res. 3047/2008 derogada → Res. 2284/2023 y Res. 2275/2023) y eliminó el anti-patrón de crear un *Bounded Context* técnico llamado `"IA"`.
-2. **Few-Shot + Structured Output YAML (SDD/NFR):** Corrigió metas irrealistas (`P95 < 200 ms` global para agentes LLM), separando latencias por capa (API BC-1, MCP determinístico y pipeline agéntico) e incorporando tolerancia a fallos.
-3. **Extended Thinking + Adversarial Edge-Case Prompting (BDD):** Corrigió el error de contar días calendario en lugar de días hábiles colombianos (verificando lunes `2026-06-01` + 15 días hábiles con festivos Ley Emiliani del `2026-06-08` y `2026-06-15` = miércoles `2026-06-24`) e incorporó escenarios negativos de descuadre contable, bloqueo HITL y citas alucinadas.
+1. **Role Prompting + Justificación (*Why*) + XML + Chain-of-Thought (DDD):** Corrigió alucinación normativa inicial (Res. 3047/2008 derogada → Res. 2284/2023 y Res. 2275/2023) y eliminó el anti-patrón de crear un *Bounded Context* técnico llamado `"IA"`.
+2. **Few-Shot + Structured Output YAML + Context Hygiene (SDD/NFR):** Aplicando sesiones limpias con *compaction* (resumen destilado entre fases para evitar *context rot*), corrigió metas irrealistas (`P95 < 200 ms` global para agentes LLM), separando latencias por capa (API BC-1, MCP determinístico y pipeline agéntico) e incorporando tolerancia a fallos.
+3. **Extended Thinking + Self-Consistency + Adversarial Edge-Case Prompting (BDD):** Corrigió el error de contar días calendario en lugar de días hábiles colombianos (verificando lunes `2026-06-01` + 15 días hábiles con festivos Ley Emiliani del `2026-06-08` y `2026-06-15` = miércoles `2026-06-24`) e incorporó escenarios negativos de descuadre contable, bloqueo HITL y citas alucinadas.
 
-*(Bitácora completa en `proyecto/docs/specs/prompt-logbook.md`.)*
+*(Bitácora completa en `docs/specs/prompt-logbook.md` y gobernanza SDD en `AGENTS.md`, `docs/ROADMAP.md`, `docs/adr/` y `docs/constitution.md`.)*
 
 ---
 
 ## 6. Configuración de Skills/Tools e Informe de Correcciones
-Se diseñaron y validaron **2 Skills reutilizables** en `proyecto/skills/`:
+Se diseñaron y validaron **2 Skills reutilizables** en `skills/`:
 1. **`ddd-to-bdd-impact-propagator` (`SKILL.md`):** propaga cambios normativos o de dominio DDD hacia SDD y `.feature` sin reescribir ni romper escenarios previos. En pruebas simuladas (causal `DE56`), se corrigió la tendencia del asistente a sobrescribir causales existentes (`SO01`) y omitir la actualización de YAML.
 2. **`rtm-consistency-auditor` (`SKILL.md` + `scripts/audit_rtm.py`):** auditor determinístico en Python que verifica trazabilidad bidireccional SDD ↔ BDD, unicidad de etiquetas y presencia de métricas numéricas en NFRs. En las pruebas iniciales detectó una etiqueta `@BC3-SC05` duplicada, un NFR sin umbral numérico en Gherkin y un desfase en el conteo manual de escenarios (25 vs. 27 reales), todos corregidos hasta alcanzar **0 errores**.
 
