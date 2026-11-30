@@ -2,7 +2,7 @@
 
 > **Curso:** Fundamentos de Ingeniería de Software Asistida por IA (ISAI) — Universidad Nacional de Colombia (2026-II)  
 > **Entregable:** Entrega 1 (Unidades 1 y 2) — Tag/Release `v0.1.0`  
-> **Grupo:** `Grupo XX` *(actualizar con número de grupo e integrantes)*
+> **Grupo:** `Grupo 01` (Team 1) — Camilo Andres Rodriguez Salamanca, Jaider Andres Pinto Pinto, Alvaro Fabian Valderrama, Camilo Alfonso Mosquera Benavides
 
 ## Descripción General
 
@@ -26,8 +26,9 @@ AuditaIPS/
 │   │   ├── 001-aislamiento-privacidad-y-separacion-mcp.md
 │   │   └── 002-arquitectura-hexagonal-por-bounded-context.md
 │   ├── informe/
-│   │   ├── grupo-X-e1.md              # Fuente Markdown del informe técnico
-│   │   └── grupo-X-e1.pdf             # Informe técnico PDF compilado
+│   │   ├── grupo-01-e1.html           # Fuente HTML del informe (origen del PDF)
+│   │   ├── grupo-01-e1.md             # Versión Markdown del informe técnico
+│   │   └── grupo-01-e1.pdf            # Informe técnico PDF compilado
 │   └── specs/
 │       ├── ddd-domain-model.md        # Delimitación del problema y modelo DDD
 │       ├── sdd-architecture.md        # Arquitectura GenAI + Agents + RAG + MCP

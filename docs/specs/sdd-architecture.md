@@ -4,7 +4,7 @@
 
 AuditaIPS adopta una arquitectura **Modular Monolith / Microservicios orientados a eventos por Bounded Context** con separación estricta entre **razonamiento semántico (GenAI + RAG)** y **ejecución determinística (MCP Servers)**:
 
-1. **Privacy-by-Design (Ley 1581 de 2012):** Ningún dato personal o clínico identificable (PII/PHI) sale de la Zona de Privacidad Local (BC-1). Todo texto enviado a modelos generativos viaja pseudonimizado mediante tokens irreversibles fuera de la bóveda local cifrada (`AES-256-GCM`).
+1. **Privacy-by-Design (Ley 1581 de 2012):** Ningún dato personal o clínico identificable (PII/PHI) sale de la Zona de Privacidad Local (BC-1). Todo texto enviado a modelos generativos viaja pseudonimizado mediante tokens que solo son reversibles dentro de la bóveda local cifrada (`AES-256-GCM`) de BC-1; fuera de ella no es posible re-identificar al paciente.
 2. **Determinismo para Cálculos y Catálogos (Zero-Hallucination Math):** Los LLMs tienen prohibido calcular tarifas SOAT/ISS, validar códigos CUPS/CIE-10 o contar días hábiles. Esas operaciones son delegadas obligatoriamente a servidores **MCP (Model Context Protocol)** verificables.
 3. **Grounding Normativo Obligatorio (RAG Híbrido):** Cada hallazgo de pre-auditoría o argumento de defensa de glosa debe incluir al menos una `CitaVerificada` recuperada del índice híbrido (búsqueda vectorial + BM25 + *reranking*) sobre la Resolución 2284/2023 y el Acuerdo de Voluntades activo.
 4. **Human-in-the-Loop (HITL):** Ninguna respuesta a glosa se emite hacia la EPS sin aprobación explícita y firma auditable de un auditor médico o facturador autorizado.
