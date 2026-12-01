@@ -158,17 +158,21 @@
     </thead>
     <tbody>
       <tr>
-        <td rowspan="3"><strong>Grupo XX</strong><br/><span style="font-size:8pt;color:#64748b;">(Actualizar número)</span></td>
-        <td>[Nombre Completo Integrante 1]</td>
-        <td>integrante1@unal.edu.co</td>
+        <td rowspan="4"><strong>Grupo 01</strong><br/><span style="font-size:8pt;color:#64748b;">(Team 1)</span></td>
+        <td>Camilo Andres Rodriguez Salamanca</td>
+        <td>camarodriguezsal@unal.edu.co</td>
       </tr>
       <tr>
-        <td>[Nombre Completo Integrante 2]</td>
-        <td>integrante2@unal.edu.co</td>
+        <td>Jaider Andres Pinto Pinto</td>
+        <td>jpintop@unal.edu.co</td>
       </tr>
       <tr>
-        <td>[Nombre Completo Integrante 3]</td>
-        <td>integrante3@unal.edu.co</td>
+        <td>Alvaro Fabian Valderrama</td>
+        <td>fabianvalderrama18@gmail.com</td>
+      </tr>
+      <tr>
+        <td>Camilo Alfonso Mosquera Benavides</td>
+        <td>camosquerab@unal.edu.co</td>
       </tr>
     </tbody>
   </table>
@@ -178,7 +182,7 @@
     <li><strong>Nombre de la solución:</strong> <strong>AuditaIPS</strong></li>
     <li><strong>Descripción breve del dominio:</strong> Plataforma de software asistida por IA orientada a Instituciones Prestadoras de Servicios de Salud (IPS) pequeñas y medianas en Colombia para pre-auditar paquetes de Factura Electrónica de Venta en Salud (FEV + RIPS JSON + soportes clínicos) antes de su radicación ante EPS/ERP y gestionar técnicamente respuestas a glosas dentro del plazo legal perentorio de <strong>15 días hábiles</strong> (Resolución 2284/2023, Resolución 2275/2023, Ley 1438/2011 art. 57, Decreto 441/2022 y Ley 1581/2012).</li>
     <li><strong>Arquitectura propuesta:</strong> Arquitectura modular orientada a eventos por <em>Bounded Context</em> que integra <strong>Zona de Privacidad Local</strong> (pseudonimización PII/PHI con bóveda AES-256-GCM), <strong>Motor RAG Híbrido</strong> (Vector + BM25 + <em>Reranker</em> sobre normativa MinSalud y Acuerdos de Voluntades), <strong>Server-Side Agents</strong> (<em>Agente Pre-Auditor</em> y <em>Agente Defensa de Glosas</em> con Guardrail anti-alucinación y aprobación <em>Human-in-the-Loop</em>) y <strong>Servidores MCP determinísticos</strong> (<code>mcp-rips-validator</code>, <code>mcp-tariff-catalog</code>, <code>mcp-co-calendar</code>).</li>
-    <li><strong>Repositorio Git (tag/release <code>v0.1.0</code>):</strong> <code>https://github.com/camarodriguezsal/ISIA/releases/tag/v0.1.0</code> (carpeta <code>proyecto/</code>).</li>
+    <li><strong>Repositorio Git (tag/release <code>v0.1.0</code>):</strong> <code>https://github.com/camarodriguezsal/AuditaIPS/releases/tag/v0.1.0</code>.</li>
   </ul>
 
   <div class="diagram-box">
@@ -427,7 +431,7 @@ Escenario: Cálculo determinístico de 15 días hábiles excluyendo fines de sem
   </table>
 
   <h2>6. Configuración de Skills/Tools e Informe de Correcciones</h2>
-  <p>Se implementaron <strong>dos (2) Skills reutilizables</strong> en <code>proyecto/skills/</code> para evolucionar el proyecto incrementalmente ante cambios normativos del MinSalud sin reescribir especificaciones desde cero:</p>
+  <p>Se implementaron <strong>dos (2) Skills reutilizables</strong> en <code>skills/</code> para evolucionar el proyecto incrementalmente ante cambios normativos del MinSalud sin reescribir especificaciones desde cero:</p>
   <ol>
     <li><strong><code>ddd-to-bdd-impact-propagator</code> (<code>skills/ddd-to-bdd-impact-propagator/SKILL.md</code>):</strong> Recibe un cambio de regla de negocio o invariante en DDD, analiza su impacto en <code>ddd-domain-model.md</code>, los archivos YAML SDD y los <code>.feature</code>, y genera parches incrementales preservando escenarios existentes. <em>Corrección aplicada tras validación:</em> en una prueba simulada (causal de devolución <code>DE56</code>), la v0.1 sobrescribió <code>SO01</code> y olvidó actualizar el YAML; se añadieron reglas anti-regresión y compuerta obligatoria con <code>audit_rtm.py</code>.</li>
     <li><strong><code>rtm-consistency-auditor</code> (<code>skills/rtm-consistency-auditor/SKILL.md</code> + <code>scripts/audit_rtm.py</code>):</strong> Script determinístico en Python que valida trazabilidad bidireccional SDD &harr; BDD, unicidad de etiquetas y presencia de umbrales numéricos en NFRs, regenerando <code>rtm.csv</code>. <em>Correcciones reales detectadas:</em> identificó una etiqueta <code>@BC3-SC05</code> duplicada en el primer borrador, un NFR sin umbral numérico en Gherkin y un desfase de conteo manual en documentación (25 vs. 27 escenarios reales).</li>
