@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>AuditaIPS — Entregable 2 (ISIA 2026-II)</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 16mm 16mm 18mm 16mm;
+      @bottom-right {
+        content: "AuditaIPS — Entregable 2 (Grupo 01) | Pág. " counter(page) " de " counter(pages);
+        font-size: 8pt;
+        color: #64748b;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #0f172a;
+      font-size: 9.5pt;
+      line-height: 1.44;
+      margin: 0;
+    }
+    .cover {
+      border-bottom: 3px solid #14532d;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .uni {
+      font-size: 8.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #14532d;
+      font-weight: 700;
+    }
+    h1 { font-size: 18.5pt; margin: 5px 0 3px 0; color: #0f172a; }
+    .subtitle { font-size: 10pt; color: #475569; margin: 0; }
+    .meta-strip {
+      margin-top: 8px;
+      font-size: 8.5pt;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 6px 10px;
+    }
+    h2 {
+      font-size: 12.2pt;
+      color: #14532d;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 3px;
+      margin-top: 15px;
+      margin-bottom: 7px;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 10.2pt;
+      color: #1e293b;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 6px 0; text-align: justify; }
+    ul, ol { margin: 3px 0 7px 0; padding-left: 17px; }
+    li { margin-bottom: 2.5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 10px 0;
+      font-size: 8.2pt;
+      page-break-inside: auto;
+    }
+    tr { page-break-inside: avoid; }
+    th {
+      background-color: #14532d;
+      color: #ffffff;
+      text-align: left;
+      padding: 5px 6px;
+      font-weight: 600;
+    }
+    td {
+      border: 1px solid #cbd5e1;
+      padding: 4.5px 6px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background-color: #f8fafc; }
+    code {
+      font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 8pt;
+      background: #f1f5f9;
+      padding: 1px 3.5px;
+      border-radius: 3px;
+      color: #0f172a;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 8px 10px;
+      border-radius: 5px;
+      font-size: 7.4pt;
+      line-height: 1.35;
+      white-space: pre-wrap;
+      word-break: break-word;
+      page-break-inside: avoid;
+      margin: 5px 0 9px 0;
+    }
+    pre code { background: transparent; color: inherit; padding: 0; }
+    .callout {
+      background: #f0fdf4;
+      border-left: 4px solid #15803d;
+      padding: 7px 10px;
+      margin: 7px 0 9px 0;
+      font-size: 8.8pt;
+      page-break-inside: avoid;
+    }
+    .diagram-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px;
+      background: #ffffff;
+      margin: 6px 0 10px 0;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    .caption {
+      font-size: 8pt;
+      color: #475569;
+      margin-top: 4px;
+      font-style: italic;
+    }
+    .badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #14532d;
+      font-weight: 700;
+      font-size: 7.5pt;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+    .page-break { page-break-before: always; }
+    a { color: #15803d; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="uni">Universidad Nacional de Colombia — Fundamentos de Ingeniería de Software Asistida por IA (2026-II)</div>
+  <h1>Informe Técnico — Entregable 2: AuditaIPS</h1>
+  <p class="subtitle">Arquitectura Hexagonal, Diseño Detallado, Prototipo Funcional 100% Generado con IA, Skills y Análisis Crítico</p>
+  <div class="meta-strip">
+    <strong>Grupo:</strong> Grupo 01 &nbsp;|&nbsp;
+    <strong>Fecha:</strong> 7 de diciembre de 2026 &nbsp;|&nbsp;
+    <strong>Rama Pública:</strong> <a href="https://github.com/camarodriguezsal/AuditaIPS/tree/entregable-2">github.com/camarodriguezsal/AuditaIPS/tree/entregable-2</a>
+  </div>
+</div>
+
+<!-- ====================================================================== -->
+<h2>1. Equipo y Roles</h2>
+
+<p>El desarrollo del Entregable 2 de <strong>AuditaIPS</strong> fue coordinado por los cuatro integrantes del <strong>Grupo 01</strong>, dividiendo la responsabilidad técnica sobre los dominios, decisiones arquitectónicas, skills de control sobre la IA, prototipo hexagonal y verificación automatizada:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 24%;">Integrante</th>
+      <th style="width: 22%;">Correo Institucional / Contacto</th>
+      <th style="width: 54%;">Liderazgo Técnico en el Entregable 2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Camilo Andres Rodriguez Salamanca</strong></td>
+      <td><code>camarodriguezsal@unal.edu.co</code></td>
+      <td>Arquitectura Hexagonal (<code>ADR-002</code>, <code>ADR-005</code>), composición centralizada (<code>factory.py</code>), adaptadores primarios FastAPI/CLI/MCP (<code>mcp_server.py</code>), Docker Compose y Skill <code>hexagonal-boundary-enforcer</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Jaider Andres Pinto Pinto</strong></td>
+      <td><code>jpintop@unal.edu.co</code></td>
+      <td>BC-1 Zona de Privacidad Local (<code>ADR-001</code>), validador determinístico RIPS Res. 2275, pseudonimización doble pase, bóveda cifrada <code>AES-256-GCM</code> y suite de pruebas de privacidad.</td>
+    </tr>
+    <tr>
+      <td><strong>Alvaro Fabian Valderrama</strong></td>
+      <td><code>fabianvalderrama18@gmail.com</code></td>
+      <td>BC-2 Conocimiento y RAG Híbrido (<code>ADR-003</code>), esquema PostgreSQL 16 + <code>pgvector</code> HNSW + <code>tsvector</code>, Acuerdos de Voluntades sin solapamiento y Skill <code>mcp-server-builder</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Camilo Alfonso Mosquera Benavides</strong></td>
+      <td><code>camosquerab@unal.edu.co</code></td>
+      <td>BC-3 Pre-Auditoría y BC-4 Defensa de Glosas (<code>ADR-004</code>), agentes <code>LangGraph</code> + Guardrail 100% <code>CitaVerificada</code> + Fallback Determinista, calendario Ley Emiliani, HITL y Skill <code>langgraph-grounded-agent</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ====================================================================== -->
+<h2>2. Resumen del Sistema y Prototipo Operativo</h2>
+
+<p><strong>AuditaIPS</strong> es una plataforma agéntica de pre-auditoría de cuentas médicas (FEV + RIPS JSON + soportes clínicos) y defensa técnica de glosas diseñada para Instituciones Prestadoras de Servicios de Salud (IPS) pequeñas y medianas en Colombia, alineada con la <strong>Resolución 2284/2023</strong>, <strong>Resolución 2275/2023</strong>, <strong>Ley 1438/2011 art. 57</strong> y <strong>Ley 1581/2012</strong>.</p>
+
+<div class="callout">
+  <strong>Repositorio Público (Rama exacta <code>entregable-2</code>):</strong>
+  <a href="https://github.com/camarodriguezsal/AuditaIPS/tree/entregable-2">https://github.com/camarodriguezsal/AuditaIPS/tree/entregable-2</a><br/>
+  <strong>Estado del Prototipo:</strong> 100% generado con IA bajo supervisión humana · <code>uv run ruff check src/ tests/</code> (0 errores, 9 <code>ruff.toml</code> de fronteras) · <code>uv run pytest -v</code> (<strong>13/13 PASSED</strong> offline en 1.11s) · <code>docker compose config -q</code> (<code>Compose OK</code>).
+</div>
+
+<h3>Funcionalidades Operativas Implementadas</h3>
+<ul>
+  <li><strong>BC-1 (Ingesta y Privacidad):</strong> Validación estructural RIPS Res. 2275/2023, pseudonimización de doble pase (regex + detector NER léxico), cifrado real en reposo <code>AES-256-GCM</code> (nonce aleatorio de 12 bytes + AAD por paquete), bloqueo ante fuga residual (<code>PiiLeakDetectedError</code>) y publicación del evento cero-PII <code>PaqueteAnonimizadoListo</code>.</li>
+  <li><strong>BC-2 (Acuerdos de Voluntades y RAG Híbrido):</strong> Registro versionado de acuerdos IPS-EPS con rechazo de vigencias solapadas (<code>409 Conflict</code>) e índice RAG híbrido (<code>pgvector</code> HNSW coseno 768d con <code>gemini-embedding-001</code> + <code>tsvector</code>/BM25) precargado con fragmentos trazables de la Res. 2284/2023, Ley 1438/2011 y Res. 2275/2023.</li>
+  <li><strong>BC-3 (Pre-Auditoría Agéntica):</strong> Cálculo exacto de tarifas SOAT (UVT) e ISS 2001 en <code>Decimal</code> sin LLM (<code>mcp-tariff-catalog</code>), verificación de soportes obligatorios por modalidad, grafo <code>LangGraph</code> (<code>StateGraph</code>) con salida estructurada Gemini, <strong>Guardrail que bloquea el 100% de hallazgos sin <code>CitaVerificada</code></strong> y degradación automática a <code>deterministic_fallback</code> si falta <code>GEMINI_API_KEY</code> o se dispara el <code>CircuitBreaker</code>.</li>
+  <li><strong>BC-4 (Defensa de Glosas, 15 Días Hábiles y HITL):</strong> Cómputo exacto de 15 días hábiles colombianos excluyendo los 18 festivos oficiales (Pascua + Ley Emiliani) vía <code>mcp-co-calendar</code>, escalamiento automático a <code>CRITICA_SLA</code> (≤ 3 días) con evento <code>GlosaVencimientoCritico</code>, borrador técnico (<code>RS01</code>/<code>RS02</code>/<code>RS03</code>) cumpliendo <code>valorAceptado + valorObjetado == valorGlosado</code> y compuerta <strong>HITL</strong> exclusiva para <code>AUDITOR_MEDICO</code> (<code>403</code> a otros roles) con firma SHA-256 en <code>audit_log</code> y des-pseudonimización controlada del oficio final.</li>
+  <li><strong>Paridad Multi-Adaptador e Infraestructura:</strong> API REST <strong>FastAPI</strong> (<code>/api/v1/*</code>, <code>/health</code>, <code>/health/ready</code>, RBAC), CLI <strong>Typer</strong> (<code>audita-ips</code>), servidor <strong>MCP v2 (<code>stdio</code>)</strong> con 8 herramientas documentadas y <code>docker-compose.yml</code> (<code>pgvector/pgvector:pg16</code> + API).</li>
+</ul>
+
+<!-- ====================================================================== -->
+<h2>3. Arquitectura del Sistema</h2>
+
+<h3>3.1 Organización de Módulos, Fronteras y Separación Determinismo vs. IA</h3>
+
+<p>Los cuatro <em>Bounded Contexts</em> definidos en la Entrega 1 se materializaron como un <strong>Monolito Modular Hexagonal</strong> en <code>src/audita_ips/</code> (<code>bc1_ingesta</code>, <code>bc2_conocimiento</code>, <code>bc3_preauditoria</code>, <code>bc4_glosas</code> y <code>shared</code>). Todas las dependencias apuntan estrictamente hacia el núcleo (<code>adapters → application → domain</code>), verificadas estáticamente mediante <strong>9 archivos <code>ruff.toml</code> jerárquicos</strong> con reglas <code>TID251</code>. La comunicación entre contextos ocurre exclusivamente mediante contratos de aplicación y eventos tipados tras <code>EventBusPort</code>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 24%;">Componente / BC</th>
+      <th style="width: 38%;">Reglas Tradicionales Determinísticas (Cero LLM)</th>
+      <th style="width: 38%;">Capacidades Agénticas / GenAI (Controladas)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>BC-1: Ingesta y Privacidad</strong></td>
+      <td>Validación RIPS JSON (<code>mcp-rips-validator</code>), doble pase regex+NER léxico, bóveda <code>AES-256-GCM</code>, bloqueo 0.0% fuga.</td>
+      <td><em>Ninguna.</em> Por <code>ADR-001</code>, ningún LLM externo toca datos sin pseudonimizar.</td>
+    </tr>
+    <tr>
+      <td><strong>BC-2: Conocimiento y RAG</strong></td>
+      <td>Invariante de no solapamiento de vigencias contractuales, metadatos de artículo/numeral, búsqueda léxica BM25/<code>tsvector</code>.</td>
+      <td>Embeddings vectoriales <code>gemini-embedding-001</code> (768d) sobre índice HNSW de <code>pgvector</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>BC-3: Pre-Auditoría</strong></td>
+      <td>Tarifas exactas SOAT/ISS en <code>Decimal</code> (<code>mcp-tariff-catalog</code>), checklist de soportes Res. 2284, Guardrail de citas, cálculo de puntaje y estado.</td>
+      <td><code>LangGraphPreAuditAgent</code> (<code>StateGraph</code> + Gemini) para pertinencia clínica en epicrisis pseudonimizada, con fallback determinista.</td>
+    </tr>
+    <tr>
+      <td><strong>BC-4: Defensa de Glosas</strong></td>
+      <td>Calendario colombiano 15 días hábiles + Ley Emiliani (<code>mcp-co-calendar</code>), SLA crítico, invariante contable, compuerta HITL RBAC y firma SHA-256.</td>
+      <td><code>LangGraphGlosaDefenseAgent</code> para redacción sustentada <code>RS01/RS02/RS03</code> con <code>CitaVerificada</code> y fallback determinista.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="diagram-box">
+  <svg viewBox="0 0 760 275" width="100%" height="235" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+    <!-- Inbound -->
+    <rect x="10" y="15" width="145" height="245" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+    <text x="82" y="33" text-anchor="middle" font-size="10" font-weight="bold" fill="#14532d">Adaptadores Primarios</text>
+    <rect x="22" y="48" width="121" height="48" rx="4" fill="#ffffff" stroke="#15803d"/>
+    <text x="82" y="68" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">FastAPI REST</text>
+    <text x="82" y="83" text-anchor="middle" font-size="8" fill="#475569">/api/v1/* · RBAC · /health</text>
+    <rect x="22" y="110" width="121" height="48" rx="4" fill="#ffffff" stroke="#15803d"/>
+    <text x="82" y="130" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">Typer CLI</text>
+    <text x="82" y="145" text-anchor="middle" font-size="8" fill="#475569">audita-ips (operación)</text>
+    <rect x="22" y="172" width="121" height="68" rx="4" fill="#ffffff" stroke="#15803d"/>
+    <text x="82" y="191" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">MCPServer v2 (stdio)</text>
+    <text x="82" y="205" text-anchor="middle" font-size="7.8" fill="#475569">8 Tools · stderr exclusivo</text>
+    <text x="82" y="218" text-anchor="middle" font-size="7.8" fill="#475569">RIPS · Tarifas · Calendario</text>
+    <text x="82" y="231" text-anchor="middle" font-size="7.8" fill="#475569">opencode.json {env:...}</text>
+
+    <!-- Core Hexagon -->
+    <rect x="190" y="15" width="355" height="245" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="367" y="33" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">Núcleo Hexagonal (application + domain · 0 imports externos · Ruff TID251)</text>
+    <rect x="205" y="45" width="155" height="72" rx="4" fill="#dcfce7" stroke="#14532d"/>
+    <text x="282" y="62" text-anchor="middle" font-size="9" font-weight="bold" fill="#14532d">BC-1: Ingesta &amp; PII</text>
+    <text x="282" y="76" text-anchor="middle" font-size="7.8" fill="#1e293b">Validador RIPS Res. 2275</text>
+    <text x="282" y="89" text-anchor="middle" font-size="7.8" fill="#1e293b">Doble pase Regex + NER</text>
+    <text x="282" y="102" text-anchor="middle" font-size="7.8" fill="#1e293b">PiiVaultPort (0.0% fuga)</text>
+
+    <rect x="375" y="45" width="155" height="72" rx="4" fill="#dcfce7" stroke="#14532d"/>
+    <text x="452" y="62" text-anchor="middle" font-size="9" font-weight="bold" fill="#14532d">BC-2: Conocimiento</text>
+    <text x="452" y="76" text-anchor="middle" font-size="7.8" fill="#1e293b">Acuerdos sin solapamiento</text>
+    <text x="452" y="89" text-anchor="middle" font-size="7.8" fill="#1e293b">Res. 2284/2023 + Ley 1438</text>
+    <text x="452" y="102" text-anchor="middle" font-size="7.8" fill="#1e293b">NormativeRagPort (Híbrido)</text>
+
+    <rect x="205" y="130" width="155" height="72" rx="4" fill="#e0f2fe" stroke="#0369a1"/>
+    <text x="282" y="147" text-anchor="middle" font-size="9" font-weight="bold" fill="#0c4a6e">BC-3: Pre-Auditoría</text>
+    <text x="282" y="161" text-anchor="middle" font-size="7.8" fill="#1e293b">Tarifas SOAT/ISS Decimal</text>
+    <text x="282" y="174" text-anchor="middle" font-size="7.8" fill="#1e293b">Guardrail 100% Citas</text>
+    <text x="282" y="187" text-anchor="middle" font-size="7.8" fill="#1e293b">PreAuditAgentPort</text>
+
+    <rect x="375" y="130" width="155" height="72" rx="4" fill="#e0f2fe" stroke="#0369a1"/>
+    <text x="452" y="147" text-anchor="middle" font-size="9" font-weight="bold" fill="#0c4a6e">BC-4: Defensa Glosas</text>
+    <text x="452" y="161" text-anchor="middle" font-size="7.8" fill="#1e293b">15 días hábiles Ley Emiliani</text>
+    <text x="452" y="174" text-anchor="middle" font-size="7.8" fill="#1e293b">Invariante Contable + HITL</text>
+    <text x="452" y="187" text-anchor="middle" font-size="7.8" fill="#1e293b">GlosaDefenseAgentPort</text>
+
+    <rect x="205" y="214" width="325" height="34" rx="4" fill="#fef3c7" stroke="#b45309"/>
+    <text x="367" y="230" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#78350f">EventBusPort (Shared Kernel)</text>
+    <text x="367" y="242" text-anchor="middle" font-size="7.6" fill="#78350f">PaqueteAnonimizadoListo · DictamenPreAuditoriaEmitido · GlosaVencimientoCritico</text>
+
+    <!-- Outbound -->
+    <rect x="580" y="15" width="170" height="245" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="665" y="33" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">Adaptadores Secundarios</text>
+    <rect x="592" y="48" width="146" height="45" rx="4" fill="#ffffff" stroke="#1d4ed8"/>
+    <text x="665" y="66" text-anchor="middle" font-size="9" font-weight="bold" fill="#0f172a">PostgreSQL 16 + pgvector</text>
+    <text x="665" y="80" text-anchor="middle" font-size="7.6" fill="#475569">HNSW 768d + tsvector + InMem</text>
+    <rect x="592" y="103" width="146" height="52" rx="4" fill="#ffffff" stroke="#1d4ed8"/>
+    <text x="665" y="120" text-anchor="middle" font-size="9" font-weight="bold" fill="#0f172a">Agentes LangGraph</text>
+    <text x="665" y="133" text-anchor="middle" font-size="7.6" fill="#475569">Gemini Structured Output</text>
+    <text x="665" y="146" text-anchor="middle" font-size="7.6" fill="#475569">CircuitBreaker + Fallback</text>
+    <rect x="592" y="165" width="146" height="40" rx="4" fill="#ffffff" stroke="#1d4ed8"/>
+    <text x="665" y="182" text-anchor="middle" font-size="9" font-weight="bold" fill="#0f172a">Bóveda AES-256-GCM</text>
+    <text x="665" y="195" text-anchor="middle" font-size="7.6" fill="#475569">Nonce 12B + AAD (BC-1)</text>
+    <rect x="592" y="215" width="146" height="33" rx="4" fill="#dbeafe" stroke="#1e40af"/>
+    <text x="665" y="235" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#1e3a8a">factory.py (Composición)</text>
+
+    <!-- Arrows -->
+    <line x1="155" y1="135" x2="188" y2="135" stroke="#14532d" stroke-width="2"/>
+    <polygon points="188,135 180,130 180,140" fill="#14532d"/>
+    <line x1="580" y1="135" x2="547" y2="135" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4,3"/>
+    <polygon points="547,135 555,130 555,140" fill="#1d4ed8"/>
+  </svg>
+  <div class="caption">Figura 1. Arquitectura Hexagonal por Bounded Context de AuditaIPS con triple adaptador primario, EventBusPort y adaptadores secundarios intercambiables.</div>
+</div>
+
+<h3>3.2 Cinco Decisiones Clave de Arquitectura (ADRs en formato MADR estricto)</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 11%;">ADR</th>
+      <th style="width: 26%;">Decisión Arquitectónica</th>
+      <th style="width: 34%;">Alternativa Descartada</th>
+      <th style="width: 29%;">Trade-off Principal</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>ADR-001</strong></td>
+      <td>Zona de Privacidad Local (BC-1, <code>AES-256-GCM</code>) + delegación determinística a herramientas MCP.</td>
+      <td>Envío directo de historias clínicas a LLM con reglas tarifarias y plazos en prompts.</td>
+      <td>Mayor complejidad de bóveda y contratos MCP, a cambio de 0.0% fuga PII y cero alucinaciones matemáticas.</td>
+    </tr>
+    <tr>
+      <td><strong>ADR-002</strong></td>
+      <td>Arquitectura Hexagonal (Puertos <code>typing.Protocol</code> y Adaptadores) por Bounded Context.</td>
+      <td>Arquitectura en capas tradicional acoplada a FastAPI/ORM.</td>
+      <td>Más archivos de contrato e indirección, a cambio de pruebas 100% offline y paridad REST/CLI/MCP.</td>
+    </tr>
+    <tr>
+      <td><strong>ADR-003</strong></td>
+      <td>Persistencia unificada en <code>PostgreSQL 16 + pgvector</code> (HNSW 768d + <code>tsvector</code>) + dobles en memoria.</td>
+      <td>Motores separados (PostgreSQL + Qdrant/Chroma + Redis) desde el prototipo.</td>
+      <td>Competencia de RAM en escalas masivas (>10M chunks), a cambio de ACID unificado y RPO ≤ 5 min simple.</td>
+    </tr>
+    <tr>
+      <td><strong>ADR-004</strong></td>
+      <td>Agentes <code>LangGraph</code> (<code>StateGraph</code>) con salida estructurada Gemini, Guardrail de citas, <code>CircuitBreaker</code> y Fallback Determinista.</td>
+      <td>Llamadas ad-hoc al SDK LLM desde servicios de negocio sin respaldo.</td>
+      <td>Fallback menos expresivo en texto libre clínico, pero disponibilidad continua sin cuota/red y 100% citas válidas.</td>
+    </tr>
+    <tr>
+      <td><strong>ADR-005</strong></td>
+      <td>Monolito Modular con <code>EventBusPort</code> in-process y triple adaptador primario (REST, CLI, <code>MCPServer</code> v2 <code>stdio</code>).</td>
+      <td>Microservicios físicos independientes con Kafka/RabbitMQ desde el día uno.</td>
+      <td>Mismo proceso en despliegue inicial (vigilado por Ruff), pero P95 &lt;&lt; 120 ms en MCP y ruta limpia a broker.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>3.3 Tabla Comparativa: Decisiones Arquitectónicas vs. Metas de Rendimiento (NFRs de Entrega 1)</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 11%;">NFR (E1)</th>
+      <th style="width: 22%;">Meta Cuantitativa</th>
+      <th style="width: 18%;">ADRs Habilitadores</th>
+      <th style="width: 49%;">Justificación de Cumplimiento en el Diseño y Prototipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>NFR-01</strong></td>
+      <td>Ingesta <code>P95 ≤ 850 ms</code>, <code>P99 ≤ 1500 ms</code></td>
+      <td>ADR-001, 003, 005</td>
+      <td>Validación RIPS y doble pase regex+NER locales sin saltos HTTP externos; transacción ACID única.</td>
+    </tr>
+    <tr>
+      <td><strong>NFR-02</strong></td>
+      <td>MCP <code>P95 ≤ 120 ms</code>, <code>P99 ≤ 250 ms</code></td>
+      <td>ADR-001, 005</td>
+      <td>Herramientas determinísticas ejecutadas en memoria local (<code>Decimal</code> y calendario CO) sobre <code>stdio</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>NFR-03</strong></td>
+      <td>Pipeline IA <code>P95 ≤ 8000 ms</code></td>
+      <td>ADR-003, 004</td>
+      <td>Índice HNSW en <code>pgvector</code> (&lt; 25 ms) + <code>gemini-2.5-flash</code> estructurado + cortocircuito determinista.</td>
+    </tr>
+    <tr>
+      <td><strong>NFR-04</strong></td>
+      <td><code>100 RPS</code> sostenidos, <code>250 RPS</code> pico</td>
+      <td>ADR-002, 003, 005</td>
+      <td>FastAPI/Uvicorn asíncrono + desacoplamiento por <code>EventBusPort</code> entre ingesta síncrona y auditoría.</td>
+    </tr>
+    <tr>
+      <td><strong>NFR-05</strong></td>
+      <td>Disponibilidad <code>99.5%</code> mensual</td>
+      <td>ADR-003, 004, 005</td>
+      <td>Healthchecks reales <code>/health</code> y <code>/health/ready</code> en Docker Compose y degradación determinista sin LLM.</td>
+    </tr>
+    <tr>
+      <td><strong>NFR-06</strong></td>
+      <td>CB <code>50%/30s</code>, <code>3</code> retries, <code>0</code> pérdida</td>
+      <td>ADR-003, 004</td>
+      <td><code>CircuitBreaker</code> en ventana deslizante de 30s + <code>deterministic_fallback</code> automático probado en <code>pytest</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>NFR-07</strong></td>
+      <td><code>0.0%</code> fuga PII, <code>AES-256-GCM</code></td>
+      <td>ADR-001, 003</td>
+      <td>Cifrado <code>AESGCM</code> real (256 bits) + segundo pase verificador que aborta ante fuga residual.</td>
+    </tr>
+    <tr>
+      <td><strong>NFR-08</strong></td>
+      <td><code>≥ 99.5%</code> citas, <code>100%</code> bloqueo sin cita</td>
+      <td>ADR-003, 004</td>
+      <td>RAG híbrido con metadatos + nodo <code>guardrail_citations</code> que descarta el 100% de hallazgos sin cita válida.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ====================================================================== -->
+<div class="page-break"></div>
+<h2>4. Diseño Detallado</h2>
+
+<h3>4.1 Modelo de Base de Datos (PostgreSQL 16 + <code>pgvector</code>)</h3>
+
+<p>El esquema unificado (<code>ADR-003</code>) separa lógicamente las tablas por <em>Bounded Context</em>, incorporando extensión <code>vector</code> (confirmada con <code>COMMIT</code> antes de <code>register_vector</code> en <code>psycopg</code> v3), índice vectorial HNSW coseno (<code>vector_cosine_ops</code>) e índice GIN sobre <code>tsvector</code> español para recuperación híbrida en <code>BC-2</code>, cifrado de blobs <code>nonce_gcm</code> + <code>ciphertext_gcm</code> en <code>BC-1</code> y bitácora <code>audit_log</code> inmutable (<em>append-only</em>) cero-PII.</p>
+
+<div class="diagram-box">
+  <svg viewBox="0 0 760 220" width="100%" height="195" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+    <!-- BC1_PAQUETES -->
+    <rect x="8" y="10" width="170" height="92" rx="4" fill="#ffffff" stroke="#14532d" stroke-width="1.3"/>
+    <rect x="8" y="10" width="170" height="20" rx="4" fill="#14532d"/>
+    <text x="93" y="23" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ffffff">BC1_PAQUETES</text>
+    <text x="14" y="42" font-size="7.6" fill="#0f172a">PK paquete_id (TEXT)</text>
+    <text x="14" y="54" font-size="7.6" fill="#0f172a">UK numero_factura, nit_ips, nit_eps</text>
+    <text x="14" y="66" font-size="7.6" fill="#0f172a">estado, modalidad_atencion</text>
+    <text x="14" y="78" font-size="7.6" fill="#0f172a">rips_anonimizado (JSONB)</text>
+    <text x="14" y="90" font-size="7.6" fill="#0f172a">epicrisis_anonimizada (TEXT)</text>
+
+    <!-- BC1_PII_VAULT -->
+    <rect x="8" y="122" width="170" height="86" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.3"/>
+    <rect x="8" y="122" width="170" height="20" rx="4" fill="#b91c1c"/>
+    <text x="93" y="135" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ffffff">BC1_PII_VAULT (AES-256-GCM)</text>
+    <text x="14" y="154" font-size="7.6" fill="#0f172a">PK token (TEXT)</text>
+    <text x="14" y="166" font-size="7.6" fill="#0f172a">FK paquete_id -&gt; BC1_PAQUETES</text>
+    <text x="14" y="178" font-size="7.6" fill="#0f172a">categoria_pii (TEXT)</text>
+    <text x="14" y="190" font-size="7.6" fill="#0f172a">nonce_gcm (BYTEA 12B)</text>
+    <text x="14" y="202" font-size="7.6" fill="#0f172a">ciphertext_gcm (BYTEA)</text>
+
+    <!-- BC2_ACUERDOS -->
+    <rect x="200" y="10" width="170" height="92" rx="4" fill="#ffffff" stroke="#14532d" stroke-width="1.3"/>
+    <rect x="200" y="10" width="170" height="20" rx="4" fill="#14532d"/>
+    <text x="285" y="23" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ffffff">BC2_ACUERDOS</text>
+    <text x="206" y="42" font-size="7.6" fill="#0f172a">PK acuerdo_id (TEXT)</text>
+    <text x="206" y="54" font-size="7.6" fill="#0f172a">nit_eps, regimen, version</text>
+    <text x="206" y="66" font-size="7.6" fill="#0f172a">manual_tarifario (SOAT/ISS)</text>
+    <text x="206" y="78" font-size="7.6" fill="#0f172a">factor_porcentaje (NUMERIC)</text>
+    <text x="206" y="90" font-size="7.6" fill="#0f172a">vigencia_inicio .. vigencia_fin</text>
+
+    <!-- BC2_NORMATIVE_CHUNKS -->
+    <rect x="200" y="122" width="170" height="86" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.3"/>
+    <rect x="200" y="122" width="170" height="20" rx="4" fill="#1d4ed8"/>
+    <text x="285" y="135" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ffffff">BC2_NORMATIVE_CHUNKS</text>
+    <text x="206" y="154" font-size="7.6" fill="#0f172a">PK chunk_id (TEXT)</text>
+    <text x="206" y="166" font-size="7.6" fill="#0f172a">fuente, articulo, numeral</text>
+    <text x="206" y="178" font-size="7.6" fill="#0f172a">modalidades[], codigos_glosa[]</text>
+    <text x="206" y="190" font-size="7.6" fill="#1e3a8a" font-weight="bold">embedding vector(768) [HNSW]</text>
+    <text x="206" y="202" font-size="7.6" fill="#1e3a8a" font-weight="bold">contenido_tsv tsvector [GIN]</text>
+
+    <!-- BC3_DICTAMENES -->
+    <rect x="392" y="10" width="170" height="92" rx="4" fill="#ffffff" stroke="#0369a1" stroke-width="1.3"/>
+    <rect x="392" y="10" width="170" height="20" rx="4" fill="#0369a1"/>
+    <text x="477" y="23" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ffffff">BC3_DICTAMENES</text>
+    <text x="398" y="42" font-size="7.6" fill="#0f172a">PK dictamen_id (TEXT)</text>
+    <text x="398" y="54" font-size="7.6" fill="#0f172a">FK paquete_id -&gt; BC1_PAQUETES</text>
+    <text x="398" y="66" font-size="7.6" fill="#0f172a">estado_dictamen, puntaje_riesgo</text>
+    <text x="398" y="78" font-size="7.6" fill="#0f172a">strategy, blocked_ungrounded</text>
+    <text x="398" y="90" font-size="7.6" fill="#0f172a">hallazgos_json (JSONB + citas)</text>
+
+    <!-- AUDIT_LOG -->
+    <rect x="392" y="122" width="170" height="86" rx="4" fill="#fefce8" stroke="#a16207" stroke-width="1.3"/>
+    <rect x="392" y="122" width="170" height="20" rx="4" fill="#a16207"/>
+    <text x="477" y="135" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ffffff">AUDIT_LOG (Append-Only)</text>
+    <text x="398" y="154" font-size="7.6" fill="#0f172a">PK log_id (BIGSERIAL)</text>
+    <text x="398" y="166" font-size="7.6" fill="#0f172a">correlation_id, actor_role</text>
+    <text x="398" y="178" font-size="7.6" fill="#0f172a">bounded_context, accion</text>
+    <text x="398" y="190" font-size="7.6" fill="#0f172a">entidad_id, metadata_sin_pii</text>
+    <text x="398" y="202" font-size="7.6" fill="#0f172a">created_at (TIMESTAMPTZ)</text>
+
+    <!-- BC4_EXPEDIENTES_GLOSA -->
+    <rect x="582" y="10" width="170" height="198" rx="4" fill="#ffffff" stroke="#0369a1" stroke-width="1.3"/>
+    <rect x="582" y="10" width="170" height="20" rx="4" fill="#0369a1"/>
+    <text x="667" y="23" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ffffff">BC4_EXPEDIENTES_GLOSA</text>
+    <text x="588" y="42" font-size="7.6" fill="#0f172a">PK expediente_id (TEXT)</text>
+    <text x="588" y="55" font-size="7.6" fill="#0f172a">FK paquete_id -&gt; BC1_PAQUETES</text>
+    <text x="588" y="68" font-size="7.6" fill="#0f172a">codigo_glosa, numero_factura</text>
+    <text x="588" y="81" font-size="7.6" fill="#0f172a">valor_glosado (NUMERIC)</text>
+    <text x="588" y="94" font-size="7.6" fill="#0f172a">valor_aceptado + valor_objetado</text>
+    <text x="588" y="107" font-size="7.6" fill="#0f172a">fecha_notificacion, fecha_limite</text>
+    <text x="588" y="120" font-size="7.6" fill="#0f172a">dias_restantes, prioridad_sla</text>
+    <text x="588" y="133" font-size="7.6" fill="#0f172a">estado, codigo_respuesta</text>
+    <text x="588" y="146" font-size="7.6" fill="#0f172a">borrador_tecnico, citas_json</text>
+    <text x="588" y="159" font-size="7.6" fill="#0f172a">strategy (agent / fallback)</text>
+    <text x="588" y="172" font-size="7.6" fill="#14532d" font-weight="bold">aprobado_por_auditor (HITL)</text>
+    <text x="588" y="185" font-size="7.6" fill="#14532d" font-weight="bold">firma_hash (SHA-256)</text>
+    <text x="588" y="198" font-size="7.6" fill="#0f172a">aprobado_at (TIMESTAMPTZ)</text>
+
+    <!-- Connector lines -->
+    <line x1="93" y1="102" x2="93" y2="122" stroke="#b91c1c" stroke-width="1.2"/>
+    <line x1="178" y1="50" x2="200" y2="50" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+    <line x1="370" y1="50" x2="392" y2="50" stroke="#0369a1" stroke-width="1.2"/>
+    <line x1="562" y1="50" x2="582" y2="50" stroke="#0369a1" stroke-width="1.2"/>
+    <line x1="562" y1="165" x2="582" y2="165" stroke="#a16207" stroke-width="1.2"/>
+  </svg>
+  <div class="caption">Figura 2. Diagrama Entidad-Relación (ERD) de AuditaIPS sobre PostgreSQL 16 + pgvector (esquema completo en <code>docs/specs/sdd-detailed-design.md</code>).</div>
+</div>
+
+<h3>4.2 Contratos de API REST, Herramientas MCP y Eventos de Dominio</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 26%;">Endpoint REST / Tool MCP</th>
+      <th style="width: 9%;">BC</th>
+      <th style="width: 19%;">Seguridad / Rol</th>
+      <th style="width: 46%;">Contrato Funcional y Códigos de Respuesta</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>GET /health</code> · <code>/health/ready</code></td>
+      <td>Shared</td>
+      <td>Público</td>
+      <td>Liveness (<code>200</code>) y Readiness con estado de <code>rag_backend</code>, <code>llm_configured</code> y conteo de eventos.</td>
+    </tr>
+    <tr>
+      <td><code>POST /api/v1/paquetes</code><br/><code>ingest_and_anonymize_package</code></td>
+      <td>BC-1</td>
+      <td><code>FACTURADOR</code>, <code>ADMIN_IPS</code></td>
+      <td>Valida RIPS Res. 2275, pseudonimiza doble pase + <code>AES-256-GCM</code> y emite <code>PaqueteAnonimizadoListo</code> (<code>201</code> / <code>422</code>).</td>
+    </tr>
+    <tr>
+      <td><code>POST /api/v1/acuerdos</code><br/><code>GET /api/v1/normativa/search</code></td>
+      <td>BC-2</td>
+      <td><code>ADMIN_IPS</code> / Todos</td>
+      <td>Registra acuerdos sin solapamiento (<code>201</code> / <code>409 Conflict</code>) y consulta RAG híbrido (<code>search_normative_rag</code>).</td>
+    </tr>
+    <tr>
+      <td><code>POST /api/v1/preauditorias</code><br/><code>run_pre_audit</code></td>
+      <td>BC-3</td>
+      <td><code>FACTURADOR</code>, <code>AUDITOR_MEDICO</code></td>
+      <td>Ejecuta <code>LangGraphPreAuditAgent</code> + <code>mcp-tariff-catalog</code> + Guardrail citas + fallback; emite <code>DictamenPreAuditoriaEmitido</code> (<code>201</code>).</td>
+    </tr>
+    <tr>
+      <td><code>POST /api/v1/glosas</code> + <code>/borrador</code><br/><code>register_and_draft_glosa</code></td>
+      <td>BC-4</td>
+      <td><code>FACTURADOR</code>, <code>AUDITOR_MEDICO</code></td>
+      <td>Calcula 15 días hábiles (<code>mcp-co-calendar</code>), escala <code>CRITICA_SLA</code> (evento <code>GlosaVencimientoCritico</code>) y genera borrador <code>RS01/02/03</code>.</td>
+    </tr>
+    <tr>
+      <td><code>POST /api/v1/glosas/{id}/aprobar</code></td>
+      <td>BC-4</td>
+      <td><strong><code>AUDITOR_MEDICO</code></strong></td>
+      <td>Compuerta HITL: firma SHA-256 en <code>audit_log</code>, des-pseudonimización controlada y transición a <code>ENVIADA_A_EPS</code> (<code>200</code> / <code>403</code>).</td>
+    </tr>
+    <tr>
+      <td><code>validate_rips_package</code><br/><code>calculate_tariff_soat_iss</code><br/><code>calculate_colombian_business_days</code></td>
+      <td>MCP</td>
+      <td><code>stdio</code> JSON-RPC</td>
+      <td>Herramientas determinísticas puras (Zero-Hallucination Math) con docstrings contractuales verbosos y logs exclusivos en <code>sys.stderr</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>4.3 Diagramas de Secuencia de los 3 Flujos Principales</h3>
+
+<div class="diagram-box">
+  <svg viewBox="0 0 760 170" width="100%" height="150" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+    <text x="10" y="14" font-size="9" font-weight="bold" fill="#14532d">Flujo 1 — Ingesta FEV/RIPS y Pseudonimización Segura (BC-1)</text>
+    <!-- Lifelines -->
+    <rect x="20" y="22" width="95" height="22" rx="3" fill="#f0fdf4" stroke="#14532d"/><text x="67" y="36" text-anchor="middle" font-size="8" font-weight="bold">Facturador/API</text>
+    <rect x="170" y="22" width="105" height="22" rx="3" fill="#dcfce7" stroke="#14532d"/><text x="222" y="36" text-anchor="middle" font-size="8" font-weight="bold">IngestaService</text>
+    <rect x="330" y="22" width="115" height="22" rx="3" fill="#eff6ff" stroke="#1d4ed8"/><text x="387" y="36" text-anchor="middle" font-size="8" font-weight="bold">mcp-rips-validator</text>
+    <rect x="495" y="22" width="115" height="22" rx="3" fill="#fef2f2" stroke="#b91c1c"/><text x="552" y="36" text-anchor="middle" font-size="8" font-weight="bold">PiiVault AES-GCM</text>
+    <rect x="650" y="22" width="95" height="22" rx="3" fill="#fef3c7" stroke="#b45309"/><text x="697" y="36" text-anchor="middle" font-size="8" font-weight="bold">EventBusPort</text>
+    <line x1="67" y1="44" x2="67" y2="162" stroke="#94a3b8" stroke-dasharray="3,2"/>
+    <line x1="222" y1="44" x2="222" y2="162" stroke="#94a3b8" stroke-dasharray="3,2"/>
+    <line x1="387" y1="44" x2="387" y2="162" stroke="#94a3b8" stroke-dasharray="3,2"/>
+    <line x1="552" y1="44" x2="552" y2="162" stroke="#94a3b8" stroke-dasharray="3,2"/>
+    <line x1="697" y1="44" x2="697" y2="162" stroke="#94a3b8" stroke-dasharray="3,2"/>
+    <!-- Messages -->
+    <line x1="67" y1="62" x2="218" y2="62" stroke="#0f172a" stroke-width="1.2"/><polygon points="222,62 215,59 215,65" fill="#0f172a"/>
+    <text x="145" y="58" text-anchor="middle" font-size="7.5">1. POST /paquetes (RIPS + Epicrisis)</text>
+    <line x1="222" y1="80" x2="383" y2="80" stroke="#1d4ed8" stroke-width="1.2"/><polygon points="387,80 380,77 380,83" fill="#1d4ed8"/>
+    <text x="305" y="76" text-anchor="middle" font-size="7.5">2. validate_rips_json() [422 si inválido]</text>
+    <line x1="222" y1="100" x2="548" y2="100" stroke="#b91c1c" stroke-width="1.2"/><polygon points="552,100 545,97 545,103" fill="#b91c1c"/>
+    <text x="387" y="96" text-anchor="middle" font-size="7.5">3. Doble pase PII (Regex+NER) + store_tokens(AES-256-GCM)</text>
+    <line x1="222" y1="122" x2="693" y2="122" stroke="#b45309" stroke-width="1.2"/><polygon points="697,122 690,119 690,125" fill="#b45309"/>
+    <text x="460" y="118" text-anchor="middle" font-size="7.5">4. Verificador 2do pase OK (0.0% fuga) -&gt; publish(PaqueteAnonimizadoListo)</text>
+    <line x1="222" y1="146" x2="71" y2="146" stroke="#14532d" stroke-width="1.2" stroke-dasharray="4,2"/><polygon points="67,146 74,143 74,149" fill="#14532d"/>
+    <text x="145" y="142" text-anchor="middle" font-size="7.5">5. 201 Created (Paquete sin PII)</text>
+  </svg>
+</div>
+
+<div class="diagram-box">
+  <svg viewBox="0 0 760 182" width="100%" height="160" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+    <text x="10" y="14" font-size="9" font-weight="bold" fill="#0369a1">Flujo 2 — Pre-Auditoría Agéntica LangGraph + RAG + MCP + Guardrail y Fallback (BC-2 / BC-3)</text>
+    <rect x="15" y="22" width="95" height="22" rx="3" fill="#e0f2fe" stroke="#0369a1"/><text x="62" y="36" text-anchor="middle" font-size="8" font-weight="bold">PreAuditService</text>
+    <rect x="155" y="22" width="120" height="22" rx="3" fill="#eff6ff" stroke="#1d4ed8"/><text x="215" y="36" text-anchor="middle" font-size="8" font-weight="bold">LangGraphAgent</text>
+    <rect x="315" y="22" width="115" height="22" rx="3" fill="#dcfce7" stroke="#14532d"/><text x="372" y="36" text-anchor="middle" font-size="8" font-weight="bold">RAG pgvector (BC-2)</text>
+    <rect x="470" y="22" width="115" height="22" rx="3" fill="#f1f5f9" stroke="#334155"/><text x="527" y="36" text-anchor="middle" font-size="8" font-weight="bold">mcp-tariff-catalog</text>
+    <rect x="625" y="22" width="120" height="22" rx="3" fill="#fef3c7" stroke="#b45309"/><text x="685" y="36" text-anchor="middle" font-size="8" font-weight="bold">Gemini / Fallback</text>
+    <line x1="62" y1="44" x2="62" y2="174" stroke="#94a3b8" stroke-dasharray="3,2"/>
+    <line x1="215" y1="44" x2="215" y2="174" stroke="#94a3b8" stroke-dasharray="3,2"/>
+    <line x1="372" y1="44" x2="372" y2="174" stroke="#94a3b8" stroke-dasharray="3,2"/>
+    <line x1="527" y1="44" x2="527" y2="174" stroke="#94a3b8" stroke-dasharray="3,2"/>
+    <line x1="685" y1="44" x2="685" y2="174" stroke="#94a3b8" stroke-dasharray="3,2"/>
+    <line x1="62" y1="60" x2="211" y2="60" stroke="#0f172a" stroke-width="1.2"/><polygon points="215,60 208,57 208,63" fill="#0f172a"/>
+    <text x="138" y="56" text-anchor="middle" font-size="7.5">1. evaluate_package(paquete_anon)</text>
+    <line x1="215" y1="78" x2="368" y2="78" stroke="#14532d" stroke-width="1.2"/><polygon points="372,78 365,75 365,81" fill="#14532d"/>
+    <text x="293" y="74" text-anchor="middle" font-size="7.5">2. hybrid_search(Res. 2284)</text>
+    <line x1="215" y1="98" x2="523" y2="98" stroke="#334155" stroke-width="1.2"/><polygon points="527,98 520,95 520,101" fill="#334155"/>
+    <text x="371" y="94" text-anchor="middle" font-size="7.5">3. calculate_tariff_deterministic(CUPS, SOAT/ISS, Decimal)</text>
+    <line x1="215" y1="118" x2="681" y2="118" stroke="#b45309" stroke-width="1.2"/><polygon points="685,118 678,115 678,121" fill="#b45309"/>
+    <text x="450" y="114" text-anchor="middle" font-size="7.5">4. Si API Key &amp; CB cerrado: Gemini Structured Output | Else: deterministic_fallback</text>
+    <rect x="165" y="128" width="210" height="18" rx="3" fill="#fef2f2" stroke="#b91c1c"/>
+    <text x="270" y="140" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#991b1b">5. Guardrail: bloquea 100% hallazgos sin CitaVerificada</text>
+    <line x1="215" y1="162" x2="66" y2="162" stroke="#0369a1" stroke-width="1.2" stroke-dasharray="4,2"/><polygon points="62,162 69,159 69,165" fill="#0369a1"/>
+    <text x="138" y="158" text-anchor="middle" font-size="7.5">6. Dictamen + evento BC-3</text>
+  </svg>
+</div>
+
+<div class="diagram-box">
+  <svg viewBox="0 0 760 175" width="100%" height="152" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+    <text x="10" y="14" font-size="9" font-weight="bold" fill="#0369a1">Flujo 3 — Defensa de Glosa, 15 Días Hábiles (Ley Emiliani) y Aprobación HITL AUDITOR_MEDICO (BC-4)</text>
+    <rect x="15" y="22" width="105" height="22" rx="3" fill="#f0fdf4" stroke="#14532d"/><text x="67" y="36" text-anchor="middle" font-size="8" font-weight="bold">AUDITOR_MEDICO</text>
+    <rect x="165" y="22" width="105" height="22" rx="3" fill="#e0f2fe" stroke="#0369a1"/><text x="217" y="36" text-anchor="middle" font-size="8" font-weight="bold">GlosaService</text>
+    <rect x="315" y="22" width="115" height="22" rx="3" fill="#f1f5f9" stroke="#334155"/><text x="372" y="36" text-anchor="middle" font-size="8" font-weight="bold">mcp-co-calendar</text>
+    <rect x="470" y="22" width="120" height="22" rx="3" fill="#fef2f2" stroke="#b91c1c"/><text x="530" y="36" text-anchor="middle" font-size="8" font-weight="bold">PiiVault (BC-1)</text>
+    <rect x="630" y="22" width="115" height="22" rx="3" fill="#fefce8" stroke="#a16207"/><text x="687" y="36" text-anchor="middle" font-size="8" font-weight="bold">AuditLog (SHA-256)</text>
+    <line x1="67" y1="44" x2="67" y2="168" stroke="#94a3b8" stroke-dasharray="3,2"/>
+    <line x1="217" y1="44" x2="217" y2="168" stroke="#94a3b8" stroke-dasharray="3,2"/>
+    <line x1="372" y1="44" x2="372" y2="168" stroke="#94a3b8" stroke-dasharray="3,2"/>
+    <line x1="530" y1="44" x2="530" y2="168" stroke="#94a3b8" stroke-dasharray="3,2"/>
+    <line x1="687" y1="44" x2="687" y2="168" stroke="#94a3b8" stroke-dasharray="3,2"/>
+    <line x1="217" y1="62" x2="368" y2="62" stroke="#334155" stroke-width="1.2"/><polygon points="372,62 365,59 365,65" fill="#334155"/>
+    <text x="295" y="58" text-anchor="middle" font-size="7.5">1. 15 días hábiles + festivos -&gt; CRITICA_SLA si ≤3d</text>
+    <rect x="165" y="72" width="215" height="18" rx="3" fill="#eff6ff" stroke="#1d4ed8"/>
+    <text x="272" y="84" text-anchor="middle" font-size="7.5" fill="#1e3a8a">2. Borrador RS01/02/03 + Invariante Contable (PENDIENTE_HITL)</text>
+    <line x1="67" y1="106" x2="213" y2="106" stroke="#14532d" stroke-width="1.2"/><polygon points="217,106 210,103 210,109" fill="#14532d"/>
+    <text x="142" y="102" text-anchor="middle" font-size="7.5">3. POST /aprobar [403 si otro rol]</text>
+    <line x1="217" y1="124" x2="526" y2="124" stroke="#b91c1c" stroke-width="1.2"/><polygon points="530,124 523,121 523,127" fill="#b91c1c"/>
+    <text x="373" y="120" text-anchor="middle" font-size="7.5">4. depseudonymize_text() controlada para oficio final</text>
+    <line x1="217" y1="142" x2="683" y2="142" stroke="#a16207" stroke-width="1.2"/><polygon points="687,142 680,139 680,145" fill="#a16207"/>
+    <text x="452" y="138" text-anchor="middle" font-size="7.5">5. append(firma_hash SHA-256, cero PII) -&gt; ENVIADA_A_EPS</text>
+    <line x1="217" y1="158" x2="71" y2="158" stroke="#14532d" stroke-width="1.2" stroke-dasharray="4,2"/><polygon points="67,158 74,155 74,161" fill="#14532d"/>
+    <text x="142" y="154" text-anchor="middle" font-size="7.5">6. 200 OK (Oficio firmado)</text>
+  </svg>
+  <div class="caption">Figura 3. Diagramas de secuencia de los tres flujos principales de AuditaIPS (fuentes Mermaid en <code>docs/specs/sdd-detailed-design.md</code>).</div>
+</div>
+
+<!-- ====================================================================== -->
+<div class="page-break"></div>
+<h2>5. Construcción 100% con IA, Skills Nuevas y Revisión Humana</h2>
+
+<h3>5.1 Evidencia de Construcción 100% Asistida por IA y Verificación Determinística</h3>
+
+<p>El <strong>100% del código fuente, configuración de contenedores, reglas estáticas y pruebas automatizadas</strong> fue generado mediante asistentes de IA siguiendo un flujo disciplinado <strong>Plan → Build → Verify</strong> anclado en <code>AGENTS.md</code>, <code>docs/constitution.md</code> y los 5 ADRs. Ningún archivo de código fue redactado manualmente; toda corrección se ejecutó mediante instrucciones estructuradas a la IA validadas con compuertas determinísticas locales:</p>
+
+<pre><code>$ python3 skills/rtm-consistency-auditor/scripts/audit_rtm.py --specs-dir docs/specs
+Requisitos Funcionales (RF): 10 | NFR: 8 | Escenarios Gherkin: 27 | Errores encontrados: 0
+
+$ python3 skills/hexagonal-boundary-enforcer/scripts/verify_boundaries.py
+[OK] Todas las fronteras hexagonales ruff.toml están configuradas correctamente.
+
+$ uv run --no-sync ruff check src/ tests/
+All checks passed!
+
+$ uv run --no-sync pytest -v
+tests/test_adapters_api_cli_mcp.py::test_api_rest_flujo_completo_y_rbac_hitl PASSED          [  7%]
+tests/test_adapters_api_cli_mcp.py::test_mcp_server_tools_y_docstrings_contractuales PASSED  [ 15%]
+tests/test_adapters_api_cli_mcp.py::test_cli_typer_comandos_deterministicos PASSED           [ 23%]
+tests/test_bc1_ingesta_privacy.py::test_bc1_ingesta_valida_y_pseudonimiza_con_boveda_aes_gcm PASSED [ 30%]
+tests/test_bc1_ingesta_privacy.py::test_bc1_rechaza_rips_invalido_res_2275 PASSED            [ 38%]
+tests/test_bc1_ingesta_privacy.py::test_bc1_bloquea_flujo_si_segundo_pase_detecta_fuga_residual PASSED [ 46%]
+tests/test_bc2_conocimiento_rag.py::test_bc2_registra_acuerdo_y_rechaza_vigencia_solapada PASSED [ 53%]
+tests/test_bc2_conocimiento_rag.py::test_bc2_rag_hibrido_recupera_citas_res_2284_y_ley_1438 PASSED [ 61%]
+tests/test_bc3_preauditoria_langgraph.py::test_bc3_fallback_determinista_detecta_desviacion_tarifaria_y_soportes PASSED [ 69%]
+tests/test_bc3_preauditoria_langgraph.py::test_bc3_langgraph_agent_y_guardrail_bloquea_100_porciento_sin_cita PASSED [ 76%]
+tests/test_bc3_preauditoria_langgraph.py::test_bc3_degrada_a_fallback_si_llm_lanza_excepcion PASSED [ 84%]
+tests/test_bc4_glosas_calendar_hitl.py::test_bc4_calendario_colombiano_excluye_semana_santa_y_ley_emiliani PASSED [ 92%]
+tests/test_bc4_glosas_calendar_hitl.py::test_bc4_flujo_glosa_invariante_contable_y_compuerta_hitl_auditor_medico PASSED [100%]
+============================== 13 passed in 1.11s ==============================
+
+$ docker compose config -q &amp;&amp; echo "Compose OK"
+Compose OK</code></pre>
+
+<h3>5.2 Tres Skills Nuevas de Arquitectura y Programación (Distintas a Entrega 1)</h3>
+
+<p>Adicionales a las dos Skills de especificación de la Entrega 1 (<code>ddd-to-bdd-impact-propagator</code> y <code>rtm-consistency-auditor</code>), el equipo creó <strong>tres Skills nuevas en <code>skills/</code></strong> orientadas a gobernar a la IA durante el diseño y la programación:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 26%;">Skill Nueva (<code>skills/</code>)</th>
+      <th style="width: 14%;">Enfoque</th>
+      <th style="width: 60%;">Propósito y Mecanismo de Control sobre la IA</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>hexagonal-boundary-enforcer</code></td>
+      <td><span class="badge">Arquitectura</span></td>
+      <td>Impone la dirección única de dependencias (<code>ADR-002</code>) mediante 9 archivos <code>ruff.toml</code> (<code>TID251</code>) que prohíben importar <code>fastapi</code>, <code>mcp</code>, <code>langgraph</code>, <code>pgvector</code> o <code>psycopg</code> en el núcleo, auditados con <code>scripts/verify_boundaries.py</code>.</td>
+    </tr>
+    <tr>
+      <td><code>mcp-server-builder</code></td>
+      <td><span class="badge">Programación</span></td>
+      <td>Estandariza la implementación de <code>MCPServer</code> v2 sobre <code>stdio</code>: cero <code>print()</code> a <code>stdout</code>, logs JSON exclusivos en <code>sys.stderr</code>, docstrings contractuales obligatorios de 4 secciones (Funcionamiento, <code>Args</code>, <code>Returns</code>, <code>Errors</code>) e interpolación <code>{env:...}</code> en <code>opencode.json</code>.</td>
+    </tr>
+    <tr>
+      <td><code>langgraph-grounded-agent</code></td>
+      <td><span class="badge">Agentes IA</span></td>
+      <td>Define la topología <code>StateGraph</code> detrás de puertos <code>typing.Protocol</code>: recuperación híbrida <code>pgvector</code>+BM25, verificación MCP, salida estructurada Gemini, Guardrail 100% <code>CitaVerificada</code>, <code>CircuitBreaker</code>, fallback determinista y pruebas 100% offline.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>5.3 Reporte de Revisión Humana: Errores e Inventos de la IA Corregidos</h3>
+
+<p>El registro completo se mantiene en <code>skills/human-review-log.md</code>. A continuación se resumen los <strong>7 hallazgos reales</strong> detectados por revisión humana y compuertas determinísticas durante la construcción:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 9%;">ID</th>
+      <th style="width: 24%;">Componente</th>
+      <th style="width: 34%;">Error / Riesgo Cometido por la IA</th>
+      <th style="width: 33%;">Corrección Aplicada y Verificación</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>REV-01</strong></td>
+      <td><code>.gitignore</code></td>
+      <td>La regla <code>.env.*</code> ocultaba también <code>.env.example</code>, impidiendo versionar la plantilla pública.</td>
+      <td>Se añadió excepción <code>!.env.example</code> y exclusión de <code>*.db</code>; verificado con <code>git status</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>REV-02</strong></td>
+      <td><code>mcp_server.py</code></td>
+      <td>Desfase de símbolos entre SDK <code>mcp</code> v1 (<code>FastMCP</code>) y v2.3.0 (<code>MCPServer</code>) instalado por <code>uv</code>.</td>
+      <td>Importación resiliente <code>MCPServer</code>/<code>FastMCP</code> y test automático de docstrings contractuales.</td>
+    </tr>
+    <tr>
+      <td><strong>REV-03</strong></td>
+      <td><code>pgvector_rag_store.py</code></td>
+      <td>Riesgo de invocar <code>register_vector(conn)</code> antes de confirmar <code>CREATE EXTENSION vector</code> en BD nueva.</td>
+      <td>Inicialización en dos fases (<code>COMMIT</code> previo de la extensión antes de <code>register_vector</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>REV-04</strong></td>
+      <td><code>tests/</code> y <code>pyproject.toml</code></td>
+      <td><code>3 errors during collection</code> en <code>pytest</code> por importar <code>tests.*</code> sin <code>tests/__init__.py</code> ni <code>"."</code> en <code>pythonpath</code>.</td>
+      <td>Se creó <code>tests/__init__.py</code> y <code>pythonpath = [".", "src"]</code>; suite pasó a <strong>13/13 PASSED</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>REV-05</strong></td>
+      <td><code>src/</code> y <code>tests/</code> (Ruff)</td>
+      <td>27 hallazgos iniciales (24 líneas <code>E501</code> en docstrings MCP en español + 3 imports <code>I001</code>).</td>
+      <td>Ajuste de <code>line-length = 120</code> y <code>ruff check --fix</code> → <code>All checks passed!</code> (0 errores <code>TID251</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>REV-06</strong></td>
+      <td><code>langgraph_agents.py</code></td>
+      <td>Riesgo de <code>chunk_id</code> inventados por el LLM o ruptura de <code>valorAceptado + valorObjetado == valorGlosado</code>.</td>
+      <td>Guardrail determinista obligatorio (100% bloqueo) y degradación automática a fallback si el LLM falla invariante.</td>
+    </tr>
+    <tr>
+      <td><strong>REV-07</strong></td>
+      <td>Rama Git de entrega</td>
+      <td>Trabajo inicial en <code>feature/entregable-2</code> en lugar del nombre exacto <code>entregable-2</code> exigido por rúbrica.</td>
+      <td>Creación y publicación de la rama exacta <code>entregable-2</code> verificada antes del cierre.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ====================================================================== -->
+<h2>6. Limitaciones de la IA, Hallazgos y Lecciones Aprendidas</h2>
+
+<h3>6.1 Limitaciones Reales Observadas al Depender 100% de la IA</h3>
+
+<ol>
+  <li><strong>Fallas silenciosas de empaquetado y entorno:</strong> La IA produce módulos sintácticamente impecables pero pasa por alto detalles de integración del ecosistema (<code>tests/__init__.py</code>, <code>pythonpath</code>, <code>!.env.example</code>, orden de <code>COMMIT</code> en <code>pgvector</code>). Sin compuertas determinísticas ejecutadas localmente (<code>pytest</code>, <code>ruff</code>, <code>docker compose config</code>), estos errores no se detectan por inspección visual superficial.</li>
+  <li><strong>Desfase de conocimiento frente a SDKs en rápida evolución:</strong> En librerías recientes (<code>mcp</code> v2.3.0, <code>langgraph</code> 1.2, <code>langchain-google-genai</code> 4.5), los modelos tienden a mezclar APIs heredadas con firmas nuevas. Anclar explícitamente las guías del curso y encapsular el contrato en la Skill <code>mcp-server-builder</code> eliminó la deriva.</li>
+  <li><strong>Tendencia natural al acoplamiento si no existen barreras estáticas:</strong> Cuando se pide velocidad, la IA suele mezclar lógica de negocio con modelos Pydantic HTTP o llamadas directas al LLM. El mayor hallazgo de ingeniería fue comprobar que <strong>los archivos <code>ruff.toml</code> jerárquicos con <code>TID251</code> convierten la arquitectura hexagonal en una restricción verificable automáticamente</strong>, impidiendo que la IA rompa el diseño incluso tras múltiples iteraciones.</li>
+  <li><strong>Sesgo hacia pruebas engañosas (<em>happy-path bias</em>):</strong> Sin directrices explícitas, la IA tiende a escribir pruebas superficiales que solo validan retornos exitosos o mockean capas completas ocultando fallos reales. Fue indispensable exigir pruebas negativas estrictas: bloqueo de fuga residual PII, bloqueo de alucinación sin cita (<code>blocked_ungrounded_count == 1</code>), caída forzada del LLM con degradación a fallback, solapamiento contractual (<code>409</code>) y denegación RBAC (<code>403</code>) en HITL.</li>
+</ol>
+
+<h3>6.2 Diferencias entre lo Diseñado y lo Generado, y Partes Más Difíciles</h3>
+
+<ul>
+  <li><strong>Brecha controlada entre Diseño Detallado y Prototipo:</strong> El ERD (<code>ADR-003</code>) proyecta persistencia relacional en PostgreSQL para todos los agregados. En el prototipo de Entrega 2, el motor RAG híbrido (<code>PgVectorNormativeRagStore</code>) implementa el esquema SQL completo con <code>psycopg</code> v3 + <code>pgvector</code> HNSW + <code>tsvector</code>, mientras los repositorios de agregados y la bóveda <code>AES-256-GCM</code> operan detrás de sus puertos <code>typing.Protocol</code> con adaptadores en memoria listos para sustitución transparente en fase productiva sin alterar ningún caso de uso ni romper las pruebas 100% offline.</li>
+  <li><strong>Componentes más complejos de construir con IA:</strong>
+    <ul>
+      <li><em>Transporte MCP <code>stdio</code> libre de contaminación:</em> Garantizar cero escrituras a <code>stdout</code> en toda la cadena de dependencias, centralizando todo registro JSON estructurado en <code>sys.stderr</code>.</li>
+      <li><em>Calendario legal colombiano exacto (<code>mcp-co-calendar</code>):</em> Implementar el algoritmo gregoriano de Pascua y los traslados de la Ley 51 de 1983 (Ley Emiliani) con <code>reference_date</code> inyectable sin librerías de terceros propensas a desactualización.</li>
+      <li><em>Resiliencia agéntica verificable:</em> Diseñar grafos <code>LangGraph</code> que mantengan el 100% de las garantías normativas y contables tanto con Gemini activo como en degradación determinista total sin conexión ni credenciales.</li>
+    </ul>
+  </li>
+</ul>
+
+<div class="callout">
+  <strong>Lección Principal del Grupo 01:</strong> La productividad real del desarrollo 100% asistido por IA no depende de prompts largos, sino de construir un <strong>entorno determinístico de contención</strong> (ADRs + Constitución + Skills + Ruff <code>TID251</code> + pruebas negativas offline). Cuanto más estrictas y automatizadas son las compuertas, mayor autonomía y confiabilidad alcanza la IA.
+</div>
+
+</body>
+</html>
