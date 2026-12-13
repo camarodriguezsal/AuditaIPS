@@ -14,7 +14,8 @@ from audita_ips.adapters.outbound.factory import create_container
 from tests.test_bc1_ingesta_privacy import sample_rips_payload
 
 
-def test_api_rest_flujo_completo_y_rbac_hitl() -> None:
+def test_api_rest_flujo_completo_y_rbac_hitl(monkeypatch) -> None:
+    monkeypatch.delenv("AUDITAIPS_API_KEY", raising=False)
     ctx = create_container(force_in_memory=True, api_key_override="")
     client = TestClient(create_app(ctx))
 

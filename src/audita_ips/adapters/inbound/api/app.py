@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import hmac
+import os
 from dataclasses import asdict
 from typing import Any
 from uuid import uuid4
 
-from fastapi import Depends, FastAPI, Header, Query, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 
 from audita_ips.adapters.inbound.api.schemas import (
@@ -52,7 +54,17 @@ def create_app(container: AuditaIPSContainer | None = None) -> FastAPI:
         description="Plataforma Agéntica de Pre-Auditoría de Cuentas Médicas y Defensa de Glosas",
     )
 
+    def _verify_optional_api_key(
+        x_api_key: str | None = Header(default=None, alias="X-API-Key"),
+    ) -> None:
+        expected = os.getenv("AUDITAIPS_API_KEY", "").strip()
+        if not expected:
+            return
+        if not x_api_key or not hmac.compare_digest(x_api_key, expected):
+            raise HTTPException(status_code=401, detail="X-API-Key faltante o inválida.")
+
     def _get_actor(
+        _api_key_ok: None = Depends(_verify_optional_api_key),
         x_actor_role: str = Header(default="FACTURADOR", alias="X-Actor-Role"),
         x_actor_id: str = Header(default="user-default", alias="X-Actor-Id"),
         x_correlation_id: str | None = Header(default=None, alias="X-Correlation-Id"),
@@ -90,6 +102,25 @@ def create_app(container: AuditaIPSContainer | None = None) -> FastAPI:
                 "error_code": exc.code,
                 "message": exc.message,
                 "details": exc.details,
+                "correlation_id": corr_id,
+            },
+        )
+
+    @app.exception_handler(Exception)
+    async def _handle_unexpected_error(request: Request, exc: Exception) -> JSONResponse:
+        corr_id = request.headers.get("X-Correlation-Id", "N/A")
+        log_event(
+            _logger,
+            "unexpected_internal_error",
+            correlation_id=corr_id,
+            bounded_context="API",
+            error_type=type(exc).__name__,
+        )
+        return JSONResponse(
+            status_code=500,
+            content={
+                "error_code": "INTERNAL_ERROR",
+                "message": "Error interno inesperado al procesar la solicitud.",
                 "correlation_id": corr_id,
             },
         )

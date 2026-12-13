@@ -20,6 +20,7 @@ from audita_ips.adapters.outbound.memory_stores import (
     InMemoryPaqueteRepository,
     InMemoryPreAuditRepository,
 )
+from audita_ips.adapters.outbound.observability import configure_mlflow_tracing
 from audita_ips.adapters.outbound.pii_vault import AesGcmPiiVault
 from audita_ips.bc1_ingesta.application.service import IngestaService
 from audita_ips.bc2_conocimiento.application.ports import NormativeRagPort
@@ -57,7 +58,9 @@ def create_container(
     api_key_override: str | None = None,
 ) -> AuditaIPSContainer:
     """Construye y cablea los 4 Bounded Contexts respetando ADR-001..ADR-005."""
-    load_dotenv(override=False)
+    if not force_in_memory:
+        load_dotenv(override=False)
+    configure_mlflow_tracing()
 
     database_url = os.getenv("DATABASE_URL", "sqlite:///./auditaips_dev.db")
     gemini_api_key = (
