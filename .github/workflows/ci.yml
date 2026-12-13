@@ -1,0 +1,51 @@
+name: AuditaIPS Quality & Security Gate
+
+on:
+  push:
+    branches: ["main", "entregable-*"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Audit SDD <-> BDD <-> RTM consistency
+        run: python3 skills/rtm-consistency-auditor/scripts/audit_rtm.py --specs-dir docs/specs
+
+      - name: Audit hexagonal ruff.toml boundaries
+        run: python3 skills/hexagonal-boundary-enforcer/scripts/verify_boundaries.py
+
+      - name: Run Ruff lint and TID251 hexagonal checks
+        run: uv run ruff check src/ evals/ tests/
+
+      - name: Run Ruff static security analysis (Bandit S rules)
+        run: uv run ruff check --select S src/
+
+      - name: Run automated tests with >= 80% coverage gate
+        run: >
+          uv run pytest -v
+          --cov=src/audita_ips/bc1_ingesta/domain
+          --cov=src/audita_ips/bc1_ingesta/application
+          --cov=src/audita_ips/bc2_conocimiento/domain
+          --cov=src/audita_ips/bc2_conocimiento/application
+          --cov=src/audita_ips/bc3_preauditoria/domain
+          --cov=src/audita_ips/bc3_preauditoria/application
+          --cov=src/audita_ips/bc4_glosas/domain
+          --cov=src/audita_ips/bc4_glosas/application
+          --cov-report=term-missing
+          --cov-fail-under=80
+
+      - name: Validate Docker Compose configuration
+        run: docker compose config -q && echo "Compose OK"

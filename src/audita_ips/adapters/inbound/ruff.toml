@@ -12,3 +12,4 @@ extend-select = ["TID251"]
 "sqlite3".msg = "Adaptadores primarios no deben importar sqlite3; usar factory.py."
 "audita_ips.adapters.outbound.pgvector_rag_store".msg = "Usar factory.py para composición."
 "audita_ips.adapters.outbound.langgraph_agents".msg = "Usar factory.py para composición."
+"mlflow".msg = "Observabilidad opt-in (ADR-006): prohibido importar mlflow fuera de adapters/outbound/observability.py."

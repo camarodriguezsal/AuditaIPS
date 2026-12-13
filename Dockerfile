@@ -5,10 +5,15 @@ WORKDIR /app
 # Instalar uv de forma reproducible
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
-COPY pyproject.toml ./
+COPY pyproject.toml README.md ./
 COPY src/ ./src/
 
-RUN uv sync --no-dev
+RUN uv sync --no-dev \
+    && groupadd --system appgroup \
+    && useradd --system --gid appgroup --create-home appuser \
+    && chown -R appuser:appgroup /app
+
+USER appuser
 
 EXPOSE 8000
 

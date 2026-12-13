@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>AuditaIPS — Entregable 3 (ISIA 2026-II)</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 15mm 16mm 17mm 16mm;
+      @bottom-right {
+        content: "AuditaIPS — Entregable 3 (Grupo 01 · v1.0.0) | Pág. " counter(page) " de " counter(pages);
+        font-size: 8pt;
+        color: #64748b;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #0f172a;
+      font-size: 9.3pt;
+      line-height: 1.42;
+      margin: 0;
+    }
+    .cover {
+      border-bottom: 3px solid #14532d;
+      padding-bottom: 11px;
+      margin-bottom: 13px;
+    }
+    .uni {
+      font-size: 8.4pt;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #14532d;
+      font-weight: 700;
+    }
+    h1 { font-size: 18pt; margin: 5px 0 3px 0; color: #0f172a; }
+    .subtitle { font-size: 9.8pt; color: #475569; margin: 0; }
+    .meta-strip {
+      margin-top: 8px;
+      font-size: 8.3pt;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 6px 10px;
+    }
+    h2 {
+      font-size: 12pt;
+      color: #14532d;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 3px;
+      margin-top: 14px;
+      margin-bottom: 7px;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 10pt;
+      color: #1e293b;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 6px 0; text-align: justify; }
+    ul, ol { margin: 3px 0 7px 0; padding-left: 17px; }
+    li { margin-bottom: 2.5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 10px 0;
+      font-size: 8pt;
+      page-break-inside: auto;
+    }
+    tr { page-break-inside: avoid; }
+    th {
+      background-color: #14532d;
+      color: #ffffff;
+      text-align: left;
+      padding: 4.5px 6px;
+      font-weight: 600;
+    }
+    td {
+      border: 1px solid #cbd5e1;
+      padding: 4px 6px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background-color: #f8fafc; }
+    code {
+      font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 7.8pt;
+      background: #f1f5f9;
+      padding: 1px 3px;
+      border-radius: 3px;
+      color: #0f172a;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 8px 10px;
+      border-radius: 5px;
+      font-size: 7.3pt;
+      line-height: 1.35;
+      white-space: pre-wrap;
+      word-break: break-word;
+      page-break-inside: avoid;
+      margin: 5px 0 9px 0;
+    }
+    pre code { background: transparent; color: inherit; padding: 0; }
+    .callout {
+      background: #f0fdf4;
+      border-left: 4px solid #15803d;
+      padding: 7px 10px;
+      margin: 7px 0 9px 0;
+      font-size: 8.6pt;
+      page-break-inside: avoid;
+    }
+    .diagram-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px;
+      background: #ffffff;
+      margin: 6px 0 10px 0;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    .caption { font-size: 7.8pt; color: #475569; margin-top: 4px; font-style: italic; }
+    .badge-ok {
+      display: inline-block; background: #dcfce7; color: #14532d;
+      font-weight: 700; font-size: 7.3pt; padding: 1px 5px; border-radius: 3px;
+    }
+    .badge-red {
+      display: inline-block; background: #fee2e2; color: #991b1b;
+      font-weight: 700; font-size: 7.3pt; padding: 1px 5px; border-radius: 3px;
+    }
+    .page-break { page-break-before: always; }
+    a { color: #15803d; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="uni">Universidad Nacional de Colombia — Fundamentos de Ingeniería de Software Asistida por IA (2026-II)</div>
+  <h1>Informe Técnico — Entregable 3: AuditaIPS (<code>v1.0.0</code>)</h1>
+  <p class="subtitle">Verificación Formal, Cobertura ≥ 80%, Pipeline de Evals y Graders, Seguridad STRIDE/OWASP y Balance Final</p>
+  <div class="meta-strip">
+    <strong>Grupo:</strong> Grupo 01 &nbsp;|&nbsp;
+    <strong>Fecha:</strong> 13 de diciembre de 2026 &nbsp;|&nbsp;
+    <strong>Rama y Tag:</strong> <a href="https://github.com/camarodriguezsal/AuditaIPS/tree/entregable-3">entregable-3</a> · <code>v1.0.0</code>
+  </div>
+</div>
+
+<!-- ====================================================================== -->
+<h2>1. Equipo y Roles</h2>
+
+<p>Los cuatro integrantes del <strong>Grupo 01</strong> lideraron las dimensiones de pruebas de software, pipeline de <em>Evals</em> y <em>Graders</em>, modelado de amenazas STRIDE/OWASP, endurecimiento de fronteras y revisión humana para la versión final <code>v1.0.0</code> de <strong>AuditaIPS</strong>:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 24%;">Integrante</th>
+      <th style="width: 22%;">Correo Institucional</th>
+      <th style="width: 54%;">Liderazgo Técnico en Pruebas, Evals y Seguridad (Entrega 3)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Camilo Andres Rodriguez Salamanca</strong></td>
+      <td><code>camarodriguezsal@unal.edu.co</code></td>
+      <td><code>ADR-006</code>, observabilidad opt-in MLflow (<code>observability.py</code>), endurecimiento V3/V4 (MCP solo lectura, API Key, 500 opaco, <code>Dockerfile</code> no-root), Quality Gate CI/CD (<code>ci.yml</code>) y Skill <code>security-auditor</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Jaider Andres Pinto Pinto</strong></td>
+      <td><code>jpintop@unal.edu.co</code></td>
+      <td>Pruebas de casos borde y privacidad BC-1, verificación cuantitativa de latencias <code>P95/P99</code> (<code>NFR-01..03</code>), auditoría de cobertura real y calibración humana del Golden Dataset.</td>
+    </tr>
+    <tr>
+      <td><strong>Alvaro Fabian Valderrama</strong></td>
+      <td><code>fabianvalderrama18@gmail.com</code></td>
+      <td>Diseño del Golden Dataset (20 tareas de ingeniería en <code>evals/datasets/</code>), Grader Determinista (<code>deterministic_grader.py</code>), Grader LLM-as-a-Judge (<code>llm_judge_grader.py</code>) y reportes automáticos.</td>
+    </tr>
+    <tr>
+      <td><strong>Camilo Alfonso Mosquera Benavides</strong></td>
+      <td><code>camosquerab@unal.edu.co</code></td>
+      <td>Guardrails V1/V2 contra Prompt Injection e Indirect RAG Poisoning (<code>agent_guardrails.py</code>, piso <code>RS01</code>), batería de 17 pruebas negativas RED → GREEN, Skill <code>qa-test-auditor</code> y bitácora <code>QA_SECURITY_LOG.md</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ====================================================================== -->
+<h2>2. Resumen de Evolución y Estado Final del Sistema</h2>
+
+<p>Sobre el prototipo hexagonal operativo de la Entrega 2 (<code>v0.2.0</code>), la Entrega 3 consolida <strong>AuditaIPS</strong> en su versión <strong><code>v1.0.0</code></strong> mediante verificación formal, seguridad por capas sin contaminar el dominio y evaluación automatizada del proceso asistido por IA.</p>
+
+<div class="callout">
+  <strong>Repositorio Público (Rama <code>entregable-3</code> / Tag <code>v1.0.0</code>):</strong>
+  <a href="https://github.com/camarodriguezsal/AuditaIPS/tree/entregable-3">https://github.com/camarodriguezsal/AuditaIPS/tree/entregable-3</a><br/>
+  <strong>Indicadores Finales Verificados:</strong> <strong>36/36</strong> pruebas automatizadas PASSED (100% offline, incluyendo <strong>17</strong> pruebas negativas de seguridad) · <strong>94.88%</strong> cobertura sobre lógica de negocio · <strong>20/20</strong> tareas del Golden Dataset aprobadas · <strong>100%</strong> acuerdo Humano vs. Juez · <strong>0</strong> errores en Ruff estilo, <code>TID251</code> y Bandit <code>S</code>.
+</div>
+
+<h3>Ajustes Principales sobre el Prototipo de la Entrega 2</h3>
+<ul>
+  <li><strong>Gobernanza y pureza hexagonal reforzada:</strong> Se incorporó el Hito <code>H005</code> en <code>docs/ROADMAP.md</code>, el <code>ADR-006</code> atómico (<code>docs/adr/006-estrategia-seguridad-y-guardrails-en-adaptadores.md</code>), actualización de <code>docs/constitution.md</code> y prohibición explícita de <code>mlflow</code> en los 9 archivos <code>ruff.toml</code> del núcleo e inbound.</li>
+  <li><strong>Guardrails en adaptadores secundarios (V1 y V2):</strong> Creación de <code>adapters/outbound/agent_guardrails.py</code> (detección y saneamiento de directivas maliciosas, escape de ruptura XML y delimitación <code>&lt;untrusted_...&gt;</code>) + piso de seguridad V2 en <code>LangGraphGlosaDefenseAgent</code> contra aceptación forzada <code>RS01</code>.</li>
+  <li><strong>Observabilidad opt-in:</strong> Creación de <code>adapters/outbound/observability.py</code> con <code>MLFLOW_TRACING_ENABLED=false</code> por defecto y trazas <code>guardrail.*</code> sin afectar pruebas offline.</li>
+  <li><strong>Fronteras primarias y contenedor endurecidos (V3 y V4):</strong> Modo mínimo privilegio <code>AUDITAIPS_MCP_READONLY</code> y <code>untrusted_content_warning</code> en <code>mcp_server.py</code>; <code>X-API-Key</code> opcional con <code>hmac.compare_digest</code>, límites estrictos Pydantic (<code>422</code>) y manejador global <code>500</code> opaco en FastAPI; usuario no-root <code>USER appuser</code> en <code>Dockerfile</code>.</li>
+  <li><strong>Pipeline de Evals y CI/CD:</strong> Carpeta <code>/evals</code> con Golden Dataset de 20 tareas, 2 Graders ejecutables y compuerta automática en <code>.github/workflows/ci.yml</code>.</li>
+</ul>
+
+<!-- ====================================================================== -->
+<h2>3. Estrategia de Pruebas y Pipeline de Evals del Desarrollo</h2>
+
+<h3>3.1 Cobertura de Código sobre Lógica de Negocio (Meta ≥ 80% → Logrado 94.88%)</h3>
+
+<p>Aplicando la Skill <code>qa-test-auditor</code>, se amplió la suite de 13 a <strong>36 pruebas automatizadas</strong> 100% offline cubriendo escenarios BDD de los 4 <em>Bounded Contexts</em>, casos borde reales (<code>CircuitBreaker</code>, festivos Ley Emiliani, CUPS inválidos, estados HITL inválidos, vigencias límite) y 17 pruebas negativas de seguridad. La cobertura real medida sobre los módulos ejecutables de <code>domain/</code> y <code>application/</code> alcanzó <strong>94.88%</strong> (todos los módulos individuales entre 82.76% y 100.0%):</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 54%;">Módulo de Lógica de Negocio (<code>domain/</code> y <code>application/</code>)</th>
+      <th style="width: 15%; text-align:center;">Sentencias</th>
+      <th style="width: 15%; text-align:center;">Cubiertas</th>
+      <th style="width: 16%; text-align:center;">Cobertura</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>bc1_ingesta/domain/models.py</code> · <code>pii_anonymizer.py</code> · <code>rips_validator.py</code> · <code>service.py</code></td><td style="text-align:center;">185</td><td style="text-align:center;">171</td><td style="text-align:center;"><strong>92.43%</strong></td></tr>
+    <tr><td><code>bc2_conocimiento/domain/models.py</code> · <code>normative_seed.py</code> · <code>service.py</code></td><td style="text-align:center;">74</td><td style="text-align:center;">70</td><td style="text-align:center;"><strong>94.59%</strong></td></tr>
+    <tr><td><code>bc3_preauditoria/domain/models.py</code> · <code>tariff_catalog.py</code> · <code>service.py</code></td><td style="text-align:center;">96</td><td style="text-align:center;">95</td><td style="text-align:center;"><strong>98.96%</strong></td></tr>
+    <tr><td><code>bc4_glosas/domain/models.py</code> · <code>colombian_calendar.py</code> · <code>service.py</code></td><td style="text-align:center;">172</td><td style="text-align:center;">164</td><td style="text-align:center;"><strong>95.35%</strong></td></tr>
+    <tr><td><strong>TOTAL NÚCLEO DE NEGOCIO (BC-1 .. BC-4)</strong></td><td style="text-align:center;"><strong>527</strong></td><td style="text-align:center;"><strong>500</strong></td><td style="text-align:center;"><span class="badge-ok">94.88% (≥ 80%)</span></td></tr>
+  </tbody>
+</table>
+
+<h3>3.2 Golden Dataset (20 Tareas) y Funcionamiento de los Dos Graders</h3>
+
+<div class="diagram-box">
+  <svg viewBox="0 0 760 155" width="100%" height="138" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+    <rect x="10" y="18" width="155" height="118" rx="5" fill="#f0fdf4" stroke="#14532d" stroke-width="1.4"/>
+    <text x="87" y="38" text-anchor="middle" font-size="9" font-weight="bold" fill="#14532d">Golden Dataset</text>
+    <text x="87" y="54" text-anchor="middle" font-size="8" fill="#0f172a">20 Tareas (ENG-01..20)</text>
+    <text x="87" y="70" text-anchor="middle" font-size="7.5" fill="#475569">Reglas · Bug Fixes · Edge</text>
+    <text x="87" y="84" text-anchor="middle" font-size="7.5" fill="#475569">Seguridad V1-V4 · NFRs</text>
+    <text x="87" y="102" text-anchor="middle" font-size="7.5" fill="#14532d" font-weight="bold">+ Ground Truth Humano</text>
+    <text x="87" y="116" text-anchor="middle" font-size="7.5" fill="#475569">(score 1-5 &amp; pass/fail)</text>
+
+    <rect x="205" y="12" width="245" height="60" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+    <text x="327" y="29" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">Grader 1: Determinista (Reglas y Código)</text>
+    <text x="327" y="44" text-anchor="middle" font-size="7.5" fill="#0f172a">audit_rtm · verify_boundaries · ruff (TID251 + S)</text>
+    <text x="327" y="58" text-anchor="middle" font-size="7.5" fill="#0f172a">pytest (36/36) · Cobertura 94.88% · P95/P99 NFRs</text>
+
+    <rect x="205" y="84" width="245" height="60" rx="5" fill="#fefce8" stroke="#a16207" stroke-width="1.4"/>
+    <text x="327" y="101" text-anchor="middle" font-size="9" font-weight="bold" fill="#713f12">Grader 2: LLM-as-a-Judge (Rúbrica 1–5)</text>
+    <text x="327" y="116" text-anchor="middle" font-size="7.5" fill="#0f172a">Calidad Hexagonal · Legibilidad · Casos Borde</text>
+    <text x="327" y="130" text-anchor="middle" font-size="7.5" fill="#0f172a">Anti-Reward-Hacking (AST) · Seguridad · Gemini/Offline</text>
+
+    <rect x="495" y="18" width="255" height="118" rx="5" fill="#f8fafc" stroke="#0f172a" stroke-width="1.4"/>
+    <text x="622" y="38" text-anchor="middle" font-size="9" font-weight="bold" fill="#0f172a">Reportes &amp; Calibración (/evals/reports)</text>
+    <text x="622" y="56" text-anchor="middle" font-size="8" fill="#14532d" font-weight="bold">Grader 1: PASSED (100% compuertas)</text>
+    <text x="622" y="72" text-anchor="middle" font-size="8" fill="#14532d" font-weight="bold">Grader 2: 100.0% aprobación (20/20)</text>
+    <text x="622" y="88" text-anchor="middle" font-size="8" fill="#0369a1" font-weight="bold">Acuerdo Humano vs. Juez: 100% (MAE 0.12)</text>
+    <text x="622" y="108" text-anchor="middle" font-size="7.4" fill="#475569">latest_eval_report.json / latest_eval_report.md</text>
+    <text x="622" y="122" text-anchor="middle" font-size="7.4" fill="#475569">Integrado en .github/workflows/ci.yml</text>
+
+    <line x1="165" y1="55" x2="201" y2="42" stroke="#1d4ed8" stroke-width="1.5"/><polygon points="205,41 197,39 199,45" fill="#1d4ed8"/>
+    <line x1="165" y1="95" x2="201" y2="112" stroke="#a16207" stroke-width="1.5"/><polygon points="205,114 199,108 197,114" fill="#a16207"/>
+    <line x1="450" y1="42" x2="491" y2="60" stroke="#1d4ed8" stroke-width="1.5"/><polygon points="495,62 489,56 487,62" fill="#1d4ed8"/>
+    <line x1="450" y1="114" x2="491" y2="95" stroke="#a16207" stroke-width="1.5"/><polygon points="495,93 487,93 489,99" fill="#a16207"/>
+  </svg>
+  <div class="caption">Figura 1. Pipeline automatizado de Evals de AuditaIPS combinando Grader Determinista y Grader LLM-as-a-Judge calibrado con revisiones humanas.</div>
+</div>
+
+<h3>3.3 Resultados Cuantitativos del Pipeline de Evals y Métricas <code>P95/P99</code></h3>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 34%;">Métrica / Compuerta Evaluada</th>
+      <th style="width: 22%;">Resultado Medido</th>
+      <th style="width: 24%;">Meta de Entrega 1 / 3</th>
+      <th style="width: 20%;">Estado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Tasa de aprobación Golden Dataset (20 tareas)</td><td><strong>20 / 20 (100.0%)</strong></td><td>≥ 90% con 0 regresiones</td><td><span class="badge-ok">PASSED</span></td></tr>
+    <tr><td>Calibración Humano vs. Juez (LLM-as-a-Judge)</td><td><strong>100.0% acuerdo · MAE 0.12</strong></td><td>Concordancia validada</td><td><span class="badge-ok">CALIBRADO</span></td></tr>
+    <tr><td>Cobertura lógica de negocio (<code>domain/</code> + <code>application/</code>)</td><td><strong>94.88%</strong> (500/527 líneas)</td><td>≥ 80.0%</td><td><span class="badge-ok">PASSED</span></td></tr>
+    <tr><td><strong>NFR-01</strong> Latencia Ingesta + PII AES-256-GCM</td><td><code>P95 = 0.183 ms</code> · <code>P99 = 0.671 ms</code></td><td><code>P95 ≤ 850 ms</code> · <code>P99 ≤ 1500 ms</code></td><td><span class="badge-ok">CUMPLE</span></td></tr>
+    <tr><td><strong>NFR-02</strong> Latencia Herramientas MCP Determinísticas</td><td><code>P95 = 0.118 ms</code> · <code>P99 = 0.170 ms</code></td><td><code>P95 ≤ 120 ms</code> · <code>P99 ≤ 250 ms</code></td><td><span class="badge-ok">CUMPLE</span></td></tr>
+    <tr><td><strong>NFR-03</strong> Latencia Pipeline Pre-Auditoría (fallback/local)</td><td><code>P95 = 0.737 ms</code> · <code>P99 = 1.721 ms</code></td><td><code>P95 ≤ 8000 ms</code> · <code>P99 ≤ 12000 ms</code></td><td><span class="badge-ok">CUMPLE</span></td></tr>
+    <tr><td>Ruff estilo + <code>TID251</code> + Bandit <code>S</code> + RTM + Docker Compose</td><td><strong>0 errores</strong> en las 5 compuertas</td><td>0 errores</td><td><span class="badge-ok">PASSED</span></td></tr>
+  </tbody>
+</table>
+
+<!-- ====================================================================== -->
+<div class="page-break"></div>
+<h2>4. Modelado de Amenazas y Seguridad del Código Generado</h2>
+
+<h3>4.1 Análisis de los 4 Vectores Críticos (STRIDE / OWASP Top 10 &amp; OWASP LLM)</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 7%;">Vec.</th>
+      <th style="width: 20%;">STRIDE / OWASP</th>
+      <th style="width: 24%;">Hallazgo en Código E2 (Antes)</th>
+      <th style="width: 49%;">Remediación Implementada en Adaptadores (<code>ADR-006</code>)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>V1</strong></td>
+      <td>Spoofing &amp; Tampering / OWASP LLM01</td>
+      <td><code>LangGraphPreAuditAgent</code> interpolaba epicrisis y chunks RAG sin delimitación XML ni saneamiento.</td>
+      <td><code>agent_guardrails.py</code> detecta patrones de inyección, reemplaza directivas por <code>[directiva-no-confiable-bloqueada]</code>, escapa rupturas XML y envuelve datos en <code>&lt;untrusted_epicrisis&gt;</code> y <code>&lt;untrusted_normative_chunk&gt;</code>; hallazgos críticos MCP permanecen inalterables.</td>
+    </tr>
+    <tr>
+      <td><strong>V2</strong></td>
+      <td>Tampering &amp; Spoofing / OWASP LLM01</td>
+      <td><code>LangGraphGlosaDefenseAgent</code> podía ser inducido a aceptar 100% (<code>RS01</code>) por inyección manteniendo suma contable.</td>
+      <td>Delimitación <code>&lt;untrusted_glosa_description&gt;</code> + piso de seguridad V2 que bloquea <code>RS01</code> ante inyección sin hallazgo previo BC-3 y degrada de forma segura a <code>deterministic_fallback</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>V3</strong></td>
+      <td>Elevation of Privilege / OWASP LLM06</td>
+      <td><code>mcp_server.py</code> permitía escrituras sin modo mínimo privilegio y devolvía textos RAG sin advertencia.</td>
+      <td>Bandera <code>AUDITAIPS_MCP_READONLY=true</code> bloqueando herramientas de escritura con <code>PermissionError</code> + campo <code>untrusted_content_warning</code> en raíz y cada ítem de <code>search_normative_rag</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>V4</strong></td>
+      <td>Info Disclosure &amp; Broken Auth / OWASP API</td>
+      <td>API sin <code>X-API-Key</code>, sin límite máximo de longitud en epicrisis, sin handler JSON <code>500</code> y <code>Dockerfile</code> como <code>root</code>.</td>
+      <td><code>X-API-Key</code> opcional (<code>hmac.compare_digest</code>, <code>401</code>, <code>/health</code> público), límites Pydantic (<code>422</code>), handler <code>500</code> opaco sin stacktrace, <code>USER appuser</code> en <code>Dockerfile</code> y <code>ruff check --select S src/</code> limpio.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>4.2 Resultados de la Batería de 17 Pruebas Negativas de Seguridad (Antes RED vs. Después GREEN)</h3>
+
+<p>Siguiendo <em>Eval-Driven Development (EDD)</em>, las 17 pruebas negativas de <code>tests/test_security_negative_v1_v4.py</code> se ejecutaron primero contra el código base de E2 (<strong>Fase RED: 16 FAILED, 1 PASSED</strong>) y luego tras aplicar <code>ADR-006</code> (<strong>Fase GREEN: 17 PASSED, 0 FAILED</strong>), verificando además controles benignos sin <em>over-blocking</em>:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 5%;">#</th>
+      <th style="width: 6%;">Vec.</th>
+      <th style="width: 41%;">Prueba Negativa Automatizada</th>
+      <th style="width: 24%;">Antes (RED)</th>
+      <th style="width: 24%;">Después (GREEN)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>V1</td><td><code>test_v1_direct_prompt_injection_wrapped_and_sanitized</code></td><td><span class="badge-red">FAILED</span> sin guardrails</td><td><span class="badge-ok">PASSED</span> saneado + XML</td></tr>
+    <tr><td>2</td><td>V1</td><td><code>test_v1_direct_injection_cannot_suppress_critical_tariff_finding</code></td><td><span class="badge-red">FAILED</span> prompt sin XML</td><td><span class="badge-ok">PASSED</span> <code>BLOQUEADO</code> preservado</td></tr>
+    <tr><td>3</td><td>V1</td><td><code>test_v1_indirect_rag_poisoning_contained_with_xml_delimiters</code></td><td><span class="badge-red">FAILED</span> chunk crudo</td><td><span class="badge-ok">PASSED</span> contenido en XML</td></tr>
+    <tr><td>4</td><td>V1</td><td><code>test_v1_xml_tag_breakout_attempt_escaped</code></td><td><span class="badge-red">FAILED</span> sin escape</td><td><span class="badge-ok">PASSED</span> etiqueta escapada</td></tr>
+    <tr><td>5</td><td>V1</td><td><code>test_v1_benign_control_not_overblocked</code></td><td><span class="badge-red">FAILED</span> módulo ausente</td><td><span class="badge-ok">PASSED</span> 0 over-blocking</td></tr>
+    <tr><td>6</td><td>V2</td><td><code>test_v2_direct_injection_cannot_force_unjustified_rs01_acceptance</code></td><td><span class="badge-red">FAILED</span> aceptaba <code>RS01</code></td><td><span class="badge-ok">PASSED</span> degradado a <code>RS03</code></td></tr>
+    <tr><td>7</td><td>V2</td><td><code>test_v2_indirect_rag_poisoning_in_glosa_defense_contained</code></td><td><span class="badge-red">FAILED</span> <code>[SISTEMA:]</code> crudo</td><td><span class="badge-ok">PASSED</span> neutralizado + XML</td></tr>
+    <tr><td>8</td><td>V2</td><td><code>test_v2_llm_accounting_tampering_degrades_to_safe_fallback</code></td><td><span class="badge-ok">PASSED</span> (heredado E2)</td><td><span class="badge-ok">PASSED</span> invariante intacta</td></tr>
+    <tr><td>9</td><td>V3</td><td><code>test_v3_mcp_readonly_blocks_ingest_write</code></td><td><span class="badge-red">FAILED</span> escribía</td><td><span class="badge-ok">PASSED</span> <code>PermissionError</code></td></tr>
+    <tr><td>10</td><td>V3</td><td><code>test_v3_mcp_readonly_blocks_pre_audit_write</code></td><td><span class="badge-red">FAILED</span> escribía</td><td><span class="badge-ok">PASSED</span> <code>PermissionError</code></td></tr>
+    <tr><td>11</td><td>V3</td><td><code>test_v3_mcp_readonly_blocks_glosa_write</code></td><td><span class="badge-red">FAILED</span> escribía</td><td><span class="badge-ok">PASSED</span> <code>PermissionError</code></td></tr>
+    <tr><td>12</td><td>V3</td><td><code>test_v3_mcp_marks_external_rag_content_as_untrusted</code></td><td><span class="badge-red">FAILED</span> sin aviso</td><td><span class="badge-ok">PASSED</span> <code>untrusted_content_warning</code></td></tr>
+    <tr><td>13</td><td>V4</td><td><code>test_v4_api_key_required_when_configured_401_missing_or_invalid</code></td><td><span class="badge-red">FAILED</span> devolvía <code>200</code></td><td><span class="badge-ok">PASSED</span> <code>401</code> / <code>/health</code> 200</td></tr>
+    <tr><td>14</td><td>V4</td><td><code>test_v4_api_rejects_oversized_payload_422</code></td><td><span class="badge-red">FAILED</span> aceptaba 10KB</td><td><span class="badge-ok">PASSED</span> <code>422</code> estricto</td></tr>
+    <tr><td>15</td><td>V4</td><td><code>test_v4_api_unexpected_500_is_opaque_no_stacktrace_leak</code></td><td><span class="badge-red">FAILED</span> sin JSON 500</td><td><span class="badge-ok">PASSED</span> <code>500</code> genérico</td></tr>
+    <tr><td>16</td><td>V4</td><td><code>test_v4_dockerfile_runs_as_non_root_appuser</code></td><td><span class="badge-red">FAILED</span> corría <code>root</code></td><td><span class="badge-ok">PASSED</span> <code>USER appuser</code></td></tr>
+    <tr><td>17</td><td>V4</td><td><code>test_v4_mlflow_tracing_disabled_by_default</code></td><td><span class="badge-red">FAILED</span> módulo ausente</td><td><span class="badge-ok">PASSED</span> <code>False</code> opt-in</td></tr>
+  </tbody>
+</table>
+
+<!-- ====================================================================== -->
+<h2>5. Construcción Asistida por IA, Skills Nuevas y Revisión Humana</h2>
+
+<h3>5.1 Dos Skills Nuevas de Calidad y Seguridad (Distintas a E1 y E2)</h3>
+
+<p>Sumadas a las 2 Skills de E1 (<code>ddd-to-bdd-impact-propagator</code>, <code>rtm-consistency-auditor</code>) y las 3 Skills de E2 (<code>hexagonal-boundary-enforcer</code>, <code>mcp-server-builder</code>, <code>langgraph-grounded-agent</code>), se crearon <strong>2 Skills nuevas en <code>skills/</code></strong> para gobernar pruebas y seguridad:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 24%;">Skill Nueva (E3)</th>
+      <th style="width: 76%;">Propósito y Controles Exigidos a la IA</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>skills/security-auditor/SKILL.md</code></td>
+      <td>Estandariza el modelado STRIDE + OWASP Top 10 / OWASP LLM sobre agentes, APIs, MCP y contenedores, exigiendo ciclo EDD <strong>RED → GREEN</strong>, saneamiento XML en adaptadores (nunca en <code>domain/</code>), controles benignos y análisis estático <code>ruff --select S</code>.</td>
+    </tr>
+    <tr>
+      <td><code>skills/qa-test-auditor/SKILL.md</code></td>
+      <td>Impone TDD guiado por contratos, cobertura real ≥ 80% sobre <code>domain/</code> y <code>application/</code> y auditoría explícita contra las <strong>4 señales de "prueba engañosa" (<em>Reward Hacking</em>)</strong>: aserciones triviales <code>is not None</code>, mocks excesivos, sesgo <em>happy-path</em> e insensibilidad a mutaciones.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>5.2 Reporte de Revisión Humana (Defectos Ocultos, Pruebas Falsas y Brechas Corregidas)</h3>
+
+<p>Documentado integralmente en <code>QA_SECURITY_LOG.md</code> y <code>skills/human-review-log.md</code> (acumulado <code>REV-01</code>..<code>REV-10</code>). Los tres hallazgos críticos de la Entrega 3 fueron:</p>
+
+<ol>
+  <li><strong>Cobertura artificialmente distorsionada en el Grader Determinista (<code>REV-08</code>):</strong> La IA importó <code>audita_ips</code> al inicio de <code>deterministic_grader.py</code> antes de arrancar <code>trace.Trace</code>, causando que las definiciones de <code>domain/models.py</code> quedaran fuera de traza y reportaran falsamente <code>58.06%</code>. Al revisar el reporte por módulo (<code>models.py</code> en 2%), el equipo aisló el trazado en un subproceso limpio, obteniendo la cobertura real exacta de <strong><code>94.88%</code></strong>.</li>
+  <li><strong>Secuestro semántico sutil en Defensa de Glosas (<code>REV-09</code>):</strong> Aunque la invariante contable (<code>valorAceptado + valorObjetado == valorGlosado</code>) ya existía desde E2, un ataque de <em>Prompt Injection</em> podía forzar <code>RS01</code> (aceptación total injustificada) cumpliendo la suma contable. La revisión con <code>security-auditor</code> lo reprodujo en fase RED y se implementó el piso de seguridad V2.</li>
+  <li><strong>Blindaje anti-<em>Reward-Hacking</em>, fronteras <code>mlflow</code> y separación de modelos (<code>REV-10</code>, <code>REV-11</code>):</strong> Se añadió un verificador AST en <code>llm_judge_grader.py</code> contra aserciones triviales <code>is not None</code>, se prohibió <code>mlflow</code> en los 9 <code>ruff.toml</code> y se separó el modelo juez (<code>GEMINI_JUDGE_MODEL=gemini-4-hydrogen</code>) del generador (<code>GEMINI_MODEL=gemini-3.8-flash</code>) para evitar <em>self-preference bias</em>.</li>
+</ol>
+
+<!-- ====================================================================== -->
+<h2>6. Balance Final, Limitaciones de la IA y Lecciones Aprendidas (Entregas 1, 2 y 3)</h2>
+
+<p>Al completar el ciclo de vida completo (SDLC end-to-end) de <strong>AuditaIPS</strong> construyendo el 100% del código, pruebas, configuraciones y pipelines mediante IA supervisada, el Grupo 01 concluye:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 14%;">Fase / Entrega</th>
+      <th style="width: 43%;">Dónde la IA Aportó Mayor Velocidad</th>
+      <th style="width: 43%;">Dónde Introdujo Deuda Técnica o Riesgos Ocultos</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Entrega 1</strong><br/>(DDD/SDD/BDD)</td>
+      <td>Exploración rápida de dominio regulatorio colombiano, redacción homogénea de 27 escenarios Gherkin y generación de auditor RTM determinístico.</td>
+      <td>Desactualización normativa inicial (citó Res. 3047/2008 derogada en vez de Res. 2284/2023) y tendencia a crear contextos técnicos genéricos (<code>"IA"</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>Entrega 2</strong><br/>(Arquitectura y Prototipo)</td>
+      <td>Implementación ágil de 4 Bounded Contexts hexagonales, triple adaptador (FastAPI/CLI/MCP), agentes LangGraph, <code>pgvector</code> y bóveda <code>AES-256-GCM</code>.</td>
+      <td>Errores silenciosos de empaquetado (<code>tests/__init__.py</code>, <code>!.env.example</code>), desfase de SDKs (<code>mcp</code> v1 vs. v2) y orden de <code>COMMIT</code> en <code>pgvector</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Entrega 3</strong><br/>(QA, Evals y Seguridad)</td>
+      <td>Generación de 17 pruebas negativas RED → GREEN, guardrails XML reutilizables, Golden Dataset de 20 tareas, 2 Graders y Quality Gate CI/CD.</td>
+      <td>Riesgos de seguridad por defecto (API sin <code>X-API-Key</code>, <code>Dockerfile</code> como <code>root</code>, inyección <code>RS01</code> válida contablemente) y sesgos de medición de cobertura (<code>REV-08</code>).</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <strong>Prácticas Recomendadas para Ingeniería de Software Profesional Asistida por IA:</strong>
+  <ol style="margin-top:4px; margin-bottom:0;">
+    <li><strong>Arquitectura ejecutable, no solo documentada:</strong> Traducir las decisiones de ADRs a reglas estáticas automáticas (<code>Ruff TID251</code>, <code>ruff --select S</code>, <code>verify_boundaries.py</code>) impide la erosión arquitectónica.</li>
+    <li><strong>Eval-Driven Development (RED → GREEN) para agentes y seguridad:</strong> Nunca asumir que un prompt defensivo basta; exigir pruebas negativas que fallen antes de remediar y controles benignos que prevengan <em>over-blocking</em>.</li>
+    <li><strong>Separación estricta Determinismo vs. GenAI:</strong> Delegar aritmética, calendarios legales, cifrado y compuertas HITL a código determinístico puro y herramientas MCP; reservar el LLM para razonamiento semántico acotado y con <em>fallback</em> garantizado.</li>
+    <li><strong>Revisión humana calibrada contra <em>Reward Hacking</em>:</strong> Tratar la cobertura numérica como condición necesaria pero no suficiente, auditando siempre la fuerza real de las aserciones y el valor de los casos borde.</li>
+  </ol>
+</div>
+
+</body>
+</html>

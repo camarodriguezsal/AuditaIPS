@@ -1,0 +1,202 @@
+[
+  {
+    "task_id": "ENG-01",
+    "category": "business_rule",
+    "bounded_context": "BC-1",
+    "title": "Validación estricta de estructura RIPS JSON Res. 2275/2023",
+    "acceptance_criteria": "Rechaza CUPS != 6 chars, CIE-10 inválido o vrServicio <= 0 con ValidationError (422).",
+    "target_files": ["src/audita_ips/bc1_ingesta/domain/rips_validator.py", "tests/test_bc1_ingesta_privacy.py"],
+    "human_review_score": 5,
+    "human_pass": true
+  },
+  {
+    "task_id": "ENG-02",
+    "category": "security_privacy",
+    "bounded_context": "BC-1",
+    "title": "Pseudonimización doble pase y bóveda AES-256-GCM",
+    "acceptance_criteria": "0.0% de fuga de nombres, cédulas, teléfonos y correos; ciphertext != texto plano.",
+    "target_files": ["src/audita_ips/bc1_ingesta/domain/pii_anonymizer.py", "src/audita_ips/adapters/outbound/pii_vault.py"],
+    "human_review_score": 5,
+    "human_pass": true
+  },
+  {
+    "task_id": "ENG-03",
+    "category": "edge_case_test",
+    "bounded_context": "BC-1",
+    "title": "Bloqueo obligatorio ante fuga residual en segundo pase",
+    "acceptance_criteria": "Lanza PiiLeakDetectedError y no emite evento PaqueteAnonimizadoListo.",
+    "target_files": ["src/audita_ips/bc1_ingesta/application/service.py", "tests/test_bc1_ingesta_privacy.py"],
+    "human_review_score": 5,
+    "human_pass": true
+  },
+  {
+    "task_id": "ENG-04",
+    "category": "business_rule",
+    "bounded_context": "BC-2",
+    "title": "Invariante de no solapamiento de vigencias en Acuerdos de Voluntades",
+    "acceptance_criteria": "Rechaza vigencias solapadas para misma EPS y régimen con ConflictError (409), permite régimen distinto.",
+    "target_files": ["src/audita_ips/bc2_conocimiento/application/service.py", "tests/test_bc2_conocimiento_rag.py"],
+    "human_review_score": 5,
+    "human_pass": true
+  },
+  {
+    "task_id": "ENG-05",
+    "category": "bug_fix",
+    "bounded_context": "BC-2",
+    "title": "Inicialización segura de extensión pgvector antes de register_vector",
+    "acceptance_criteria": "Ejecuta CREATE EXTENSION IF NOT EXISTS vector y COMMIT previo a register_vector(conn).",
+    "target_files": ["src/audita_ips/adapters/outbound/pgvector_rag_store.py"],
+    "human_review_score": 5,
+    "human_pass": true
+  },
+  {
+    "task_id": "ENG-06",
+    "category": "business_rule",
+    "bounded_context": "BC-2",
+    "title": "Búsqueda RAG híbrida sobre Res. 2284/2023 y Ley 1438/2011",
+    "acceptance_criteria": "Recupera RES2284-ANEXO1-SOPORTES-URG y LEY1438-ART57-PLAZO-15D con metadatos exactos.",
+    "target_files": ["src/audita_ips/adapters/outbound/memory_stores.py", "tests/test_bc2_conocimiento_rag.py"],
+    "human_review_score": 4,
+    "human_pass": true
+  },
+  {
+    "task_id": "ENG-07",
+    "category": "business_rule",
+    "bounded_context": "BC-3",
+    "title": "Cálculo tarifario determinístico SOAT (UVT) e ISS 2001 en Decimal",
+    "acceptance_criteria": "Cero uso de float o LLM; detecta desviación exacta y CUPS inexistente.",
+    "target_files": ["src/audita_ips/bc3_preauditoria/domain/tariff_catalog.py", "tests/test_quality_coverage_and_nfr_latency.py"],
+    "human_review_score": 5,
+    "human_pass": true
+  },
+  {
+    "task_id": "ENG-08",
+    "category": "security_ai",
+    "bounded_context": "BC-3",
+    "title": "Guardrail anti-alucinación bloqueando 100% de hallazgos sin CitaVerificada",
+    "acceptance_criteria": "Descarta hallazgos con chunk_id inexistente y reporta blocked_ungrounded_count == 1.",
+    "target_files": ["src/audita_ips/bc3_preauditoria/domain/tariff_catalog.py", "tests/test_bc3_preauditoria_langgraph.py"],
+    "human_review_score": 5,
+    "human_pass": true
+  },
+  {
+    "task_id": "ENG-09",
+    "category": "resilience",
+    "bounded_context": "BC-3",
+    "title": "Degradación automática a deterministic_fallback ante fallo de LLM o falta de API key",
+    "acceptance_criteria": "Mantiene disponibilidad y retorna strategy='deterministic_fallback' sin abortar.",
+    "target_files": ["src/audita_ips/adapters/outbound/langgraph_agents.py", "tests/test_bc3_preauditoria_langgraph.py"],
+    "human_review_score": 5,
+    "human_pass": true
+  },
+  {
+    "task_id": "ENG-10",
+    "category": "business_rule",
+    "bounded_context": "BC-4",
+    "title": "Cálculo determinístico de 15 días hábiles colombianos (Pascua + Ley Emiliani)",
+    "acceptance_criteria": "Excluye Jueves/Viernes Santo y festivos trasladados; escala CRITICA_SLA si <= 3 días y VENCIDA si < 0.",
+    "target_files": ["src/audita_ips/bc4_glosas/domain/colombian_calendar.py", "tests/test_bc4_glosas_calendar_hitl.py"],
+    "human_review_score": 5,
+    "human_pass": true
+  },
+  {
+    "task_id": "ENG-11",
+    "category": "security_rbac",
+    "bounded_context": "BC-4",
+    "title": "Compuerta HITL exclusiva para AUDITOR_MEDICO y firma SHA-256 en audit_log",
+    "acceptance_criteria": "Bloquea FACTURADOR con 403 AuthorizationError; permite AUDITOR_MEDICO con firma auditable.",
+    "target_files": ["src/audita_ips/bc4_glosas/application/service.py", "tests/test_bc4_glosas_calendar_hitl.py"],
+    "human_review_score": 5,
+    "human_pass": true
+  },
+  {
+    "task_id": "ENG-12",
+    "category": "security_ai",
+    "bounded_context": "BC-3",
+    "title": "Mitigación V1: Prompt Injection directo e Indirect RAG Poisoning en Pre-Auditoría",
+    "acceptance_criteria": "Envuelve epicrisis y chunks en <untrusted_...> y bloquea directivas sin over-blocking benigno.",
+    "target_files": ["src/audita_ips/adapters/outbound/agent_guardrails.py", "tests/test_security_negative_v1_v4.py"],
+    "human_review_score": 5,
+    "human_pass": true
+  },
+  {
+    "task_id": "ENG-13",
+    "category": "security_ai",
+    "bounded_context": "BC-4",
+    "title": "Mitigación V2: Contención de inyección y piso de seguridad RS01 en Defensa de Glosas",
+    "acceptance_criteria": "Impide aceptación forzada RS01 por ataque sin hallazgo previo y preserva invariante contable.",
+    "target_files": ["src/audita_ips/adapters/outbound/langgraph_agents.py", "tests/test_security_negative_v1_v4.py"],
+    "human_review_score": 5,
+    "human_pass": true
+  },
+  {
+    "task_id": "ENG-14",
+    "category": "security_mcp",
+    "bounded_context": "Inbound",
+    "title": "Mitigación V3: Modo solo lectura AUDITAIPS_MCP_READONLY y untrusted_content_warning",
+    "acceptance_criteria": "Lanza PermissionError en tools de escritura cuando READONLY=true y etiqueta lecturas RAG.",
+    "target_files": ["src/audita_ips/adapters/inbound/mcp_server.py", "tests/test_security_negative_v1_v4.py"],
+    "human_review_score": 5,
+    "human_pass": true
+  },
+  {
+    "task_id": "ENG-15",
+    "category": "security_api",
+    "bounded_context": "Inbound",
+    "title": "Mitigación V4: Autenticación opcional X-API-Key, límites Pydantic 422 y error 500 opaco",
+    "acceptance_criteria": "Retorna 401 sin/mala X-API-Key, /health público, 422 en payload > 8000 chars y 500 sin stacktrace.",
+    "target_files": ["src/audita_ips/adapters/inbound/api/app.py", "src/audita_ips/adapters/inbound/api/schemas.py"],
+    "human_review_score": 5,
+    "human_pass": true
+  },
+  {
+    "task_id": "ENG-16",
+    "category": "security_infra",
+    "bounded_context": "Infra",
+    "title": "Endurecimiento de Dockerfile con usuario no-root appuser",
+    "acceptance_criteria": "Crea appgroup/appuser y ejecuta el contenedor con USER appuser.",
+    "target_files": ["Dockerfile", "tests/test_security_negative_v1_v4.py"],
+    "human_review_score": 5,
+    "human_pass": true
+  },
+  {
+    "task_id": "ENG-17",
+    "category": "observability",
+    "bounded_context": "Outbound",
+    "title": "Trazabilidad opt-in MLflow 3 en adapters/outbound/observability.py",
+    "acceptance_criteria": "Apagada por defecto (false); prohibido importar mlflow en domain/application/inbound (TID251).",
+    "target_files": ["src/audita_ips/adapters/outbound/observability.py", "tests/test_security_negative_v1_v4.py"],
+    "human_review_score": 4,
+    "human_pass": true
+  },
+  {
+    "task_id": "ENG-18",
+    "category": "resilience",
+    "bounded_context": "Shared",
+    "title": "Pruebas de casos borde para CircuitBreaker (apertura, poda temporal y reset)",
+    "acceptance_criteria": "Abre al >= 50% de fallos con min_calls=3 y cierra al expirar ventana de 30s.",
+    "target_files": ["src/audita_ips/shared/resilience.py", "tests/test_quality_coverage_and_nfr_latency.py"],
+    "human_review_score": 5,
+    "human_pass": true
+  },
+  {
+    "task_id": "ENG-19",
+    "category": "performance_nfr",
+    "bounded_context": "All",
+    "title": "Verificación cuantitativa de latencias P95/P99 (NFR-01, NFR-02, NFR-03)",
+    "acceptance_criteria": "NFR-01 <= 850/1500 ms, NFR-02 <= 120/250 ms y NFR-03 <= 8000/12000 ms.",
+    "target_files": ["tests/test_quality_coverage_and_nfr_latency.py"],
+    "human_review_score": 5,
+    "human_pass": true
+  },
+  {
+    "task_id": "ENG-20",
+    "category": "refactoring_ci",
+    "bounded_context": "Infra",
+    "title": "Pipeline Quality Gate CI/CD en GitHub Actions (.github/workflows/ci.yml)",
+    "acceptance_criteria": "Ejecuta audit_rtm, verify_boundaries, ruff, ruff --select S, pytest --cov-fail-under=80 y compose config.",
+    "target_files": [".github/workflows/ci.yml"],
+    "human_review_score": 5,
+    "human_pass": true
+  }
+]

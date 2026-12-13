@@ -1,0 +1,11 @@
+.git/
+.venv/
+venv/
+.env
+Documentos/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.db
+*.sqlite3

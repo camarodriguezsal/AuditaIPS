@@ -4,6 +4,33 @@ Todos los cambios relevantes de **AuditaIPS** se documentan en este archivo sigu
 
 ---
 
+## [1.0.0] - 2026-12-13 (Entrega 3 — QA, Seguridad STRIDE/OWASP, Evals/Graders y CI/CD)
+
+### Added
+- **Gobernanza de Seguridad (`ADR-006`):** `docs/adr/006-estrategia-seguridad-y-guardrails-en-adaptadores.md` y Hito `H005` en `docs/ROADMAP.md`.
+- **2 Skills Nuevas de Calidad y Seguridad (`skills/`):**
+  - `skills/security-auditor/SKILL.md`: auditoría STRIDE / OWASP Top 10 / OWASP LLM y ciclo EDD RED → GREEN.
+  - `skills/qa-test-auditor/SKILL.md`: TDD guiado por contratos, cobertura ≥ 80% y detección de 4 señales de *Reward Hacking*.
+- **Guardrails y Observabilidad en Adaptadores (`ADR-006`):**
+  - `src/audita_ips/adapters/outbound/agent_guardrails.py`: saneamiento de Prompt Injection, escape XML y delimitación `<untrusted_...>`.
+  - `src/audita_ips/adapters/outbound/observability.py`: trazabilidad opt-in MLflow 3 (`MLFLOW_TRACING_ENABLED=false` por defecto).
+- **Pruebas de Seguridad Negativas (17 casos V1–V4) y Cobertura/Latencia (`tests/`):**
+  - `tests/test_security_negative_v1_v4.py`: 17 pruebas negativas/penetración (Antes RED: 16 failed → Después GREEN: 17 passed).
+  - `tests/test_quality_coverage_and_nfr_latency.py`: casos borde reales + verificación cuantitativa `P95/P99` de `NFR-01`, `NFR-02` y `NFR-03` (**36 pruebas en PASSED**, **`94.88%`** de cobertura sobre lógica de negocio).
+- **Pipeline de Evals y Graders (`evals/`):**
+  - `evals/datasets/golden_engineering_tasks.json`: Golden Dataset de **20 tareas de ingeniería** con criterios exactos y revisión humana.
+  - `evals/graders/deterministic_grader.py`: Grader determinista (RTM, fronteras, Ruff, Ruff `S`, Pytest, cobertura real y latencias `P95/P99`).
+  - `evals/graders/llm_judge_grader.py`: Grader LLM-as-a-Judge con rúbrica de 5 dimensiones, auditor AST anti-*Reward-Hacking* y calibración humano vs. juez (`100%` acuerdo, MAE `0.12`).
+  - `evals/run_evals.py` y reportes en `evals/reports/latest_eval_report.{json,md}`.
+- **CI/CD, Bitácora e Informe Final:** `.github/workflows/ci.yml`, `QA_SECURITY_LOG.md` y `docs/informe/grupo-01-e3.pdf`.
+
+### Security
+- Endurecimiento **V1/V2** en `LangGraphPreAuditAgent` y `LangGraphGlosaDefenseAgent` contra Prompt Injection e Indirect RAG Poisoning (delimitación XML y piso de seguridad `RS01`).
+- Endurecimiento **V3** en `mcp_server.py`: modo mínimo privilegio `AUDITAIPS_MCP_READONLY` (`PermissionError`) y advertencia `untrusted_content_warning`.
+- Endurecimiento **V4** en FastAPI y Docker: `X-API-Key` opcional (`hmac.compare_digest`), límites Pydantic (`422`), manejador `500` opaco sin fugas, `USER appuser` no-root en `Dockerfile` y `ruff check --select S src/` limpio.
+
+---
+
 ## [0.2.0] - 2026-12-07 (Entrega 2 — Arquitectura, Diseño Detallado y Prototipo Operativo)
 
 ### Added

@@ -1,6 +1,6 @@
 # Constitución del Proyecto — AuditaIPS
 
-> Esta Constitución consolida los principios arquitectónicos, invariantes de dominio y reglas de gobernanza técnica innegociables de **AuditaIPS**, adoptando las decisiones justificadas en `ADR-001` a `ADR-005` (`docs/adr/`).
+> Esta Constitución consolida los principios arquitectónicos, invariantes de dominio y reglas de gobernanza técnica innegociables de **AuditaIPS**, adoptando las decisiones justificadas en `ADR-001` a `ADR-006` (`docs/adr/`).
 
 ## 1. Principios de Dominio Innegociables
 1. **Privacy-by-Design (`ADR-001`, Ley 1581/2012 y Res. 1995/1999):** Ningún dato PII/PHI sale de `BC-1` sin pseudonimización verificada por doble pase (regex + detector NER/léxico) y resguardo en bóveda cifrada (`AES-256-GCM`). Tasa objetivo de fuga: `0.0%`. Ningún log estructurado puede contener PII crudo.
@@ -14,13 +14,15 @@
 3. **Persistencia Unificada (`ADR-003`):** En ejecución productiva/Docker se utiliza `PostgreSQL 16 + pgvector` (`vector(768)` con `gemini-embedding-001` e índice HNSW coseno + búsqueda léxica). Todo puerto de persistencia y búsqueda vectorial debe contar con un adaptador en memoria/SQLite para pruebas `pytest` 100% offline.
 4. **Agentes Resilientes con Fallback Determinista (`ADR-004`):** Todo agente `LangGraph` reside en `adapters/outbound/` detrás de un puerto `typing.Protocol`, usa salida estructurada verificada por *Guardrail* de citas y garantiza degradación automática a motor determinista (`deterministic_fallback`) ante ausencia de `GEMINI_API_KEY`, errores o disparo del *Circuit Breaker*.
 5. **Protocolo MCP Seguro (`ADR-005`):** El adaptador primario `MCPServer` sobre transporte `stdio` tiene estrictamente prohibido emitir `print()` o logs a `stdout`; toda traza diagnóstica (JSON estructurado con `correlation_id`) se escribe en `sys.stderr`. Cada herramienta `@mcp.tool()` debe incluir un docstring contractual completo (funcionamiento, `Args`, `Returns`, `Errors`).
-6. **Evolución Causal Documentada:** Cualquier cambio estructural difícil de revertir requiere aprobar su ADR en `docs/adr/` (formato MADR estricto) y actualizar esta Constitución antes de implementarlo.
+6. **Seguridad y Guardrails en Adaptadores (`ADR-006`):** El dominio (`domain/`) permanece 100% libre de lógica de prompts, sanitización XML y SDKs de observabilidad (`mlflow`). Todo contenido externo no confiable inyectado a agentes debe delimitarse con etiquetas XML (`<untrusted_...>`) y protegerse mediante pisos de seguridad en `adapters/outbound/agent_guardrails.py`; MCP soporta modo mínimo privilegio (`AUDITAIPS_MCP_READONLY`) y etiquetado `untrusted_content_warning`; FastAPI aplica `X-API-Key` opcional (`hmac.compare_digest`), límites estrictos de payload (`422`) y manejo de errores `500` opaco; `Dockerfile` ejecuta bajo usuario sin privilegios (`USER appuser`).
+7. **Evolución Causal Documentada:** Cualquier cambio estructural difícil de revertir requiere aprobar su ADR en `docs/adr/` (formato MADR estricto) y actualizar esta Constitución antes de implementarlo.
 
 ## 3. Gobernanza SDD, BDD y Verificación Determinística
 1. **Separación QUÉ vs. CÓMO:** Los escenarios BDD (`.feature`) se escriben en lenguaje ubicuo de negocio (`Given / When / Then`) sin filtrar detalles de implementación; los NFRs son siempre cuantitativos (`P95/P99`, `RPS`, `%`, `RPO/RTO`).
-2. **Compuertas Determinísticas Obligatorias:**
+2. **Compuertas Determinísticas Obligatorias (Quality Gate CI/CD):**
    - Especificación: `python3 skills/rtm-consistency-auditor/scripts/audit_rtm.py --specs-dir docs/specs` debe reportar **0 errores**.
-   - Fronteras hexagonales: `uv run ruff check src/` con archivos `ruff.toml` jerárquicos (`TID251`) debe reportar **`All checks passed!`**.
-   - Pruebas automatizadas: `uv run pytest -v` debe pasar al **100% offline** (incluyendo `reference_time` determinista para calendario legal, privacidad PII, *Guardrail* de citas, fallback determinista y paridad REST/CLI/MCP).
-   - Contenedores: `docker compose config -q` válido y chequeo de salud real (`/health` y `/health/ready`).
-3. **Construcción 100% Asistida por IA y Revisión Humana:** Todo código fuente y configuración se genera mediante IA bajo supervisión humana, documentando en `skills/human-review-log.md` cada error o alucinación detectada y su corrección.
+   - Fronteras hexagonales y estilo: `uv run ruff check src/ evals/ tests/` con archivos `ruff.toml` jerárquicos (`TID251`) debe reportar **`All checks passed!`**.
+   - Análisis estático de seguridad: `uv run ruff check --select S src/` debe reportar **`All checks passed!`**.
+   - Pruebas automatizadas y cobertura real: `uv run pytest -v --cov=src/audita_ips --cov-fail-under=80` debe pasar al **100% offline** (incluyendo ≥ 15 pruebas negativas de seguridad V1–V4 y auditoría contra *Reward Hacking*).
+   - Contenedores: `docker compose config -q` válido, `USER appuser` no-root en `Dockerfile` y chequeo de salud real (`/health` y `/health/ready`).
+3. **Construcción 100% Asistida por IA y Revisión Humana:** Todo código fuente y configuración se genera mediante IA bajo supervisión humana, documentando en `skills/human-review-log.md` y `QA_SECURITY_LOG.md` cada error, prueba engañosa o brecha de seguridad detectada y su corrección.

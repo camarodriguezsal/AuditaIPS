@@ -14,3 +14,4 @@ extend-select = ["TID251"]
 "pgvector".msg = "Arquitectura Hexagonal (ADR-002): prohibido importar pgvector en el núcleo."
 "psycopg".msg = "Arquitectura Hexagonal (ADR-002): prohibido importar psycopg en el núcleo."
 "sqlite3".msg = "Arquitectura Hexagonal (ADR-002): prohibido importar sqlite3 en el núcleo."
+"mlflow".msg = "Observabilidad opt-in (ADR-006): prohibido importar mlflow fuera de adapters/outbound/observability.py."
