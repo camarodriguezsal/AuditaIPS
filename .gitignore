@@ -12,6 +12,9 @@ venv/
 # Entorno y secretos
 .env
 .env.*
+!.env.example
+*.db
+*.sqlite3
 
 # Sistema operativo / editores
 .DS_Store

@@ -1,0 +1,16 @@
+extend = "../../../../pyproject.toml"
+
+[lint]
+extend-select = ["TID251"]
+
+[lint.flake8-tidy-imports.banned-api]
+"fastapi".msg = "Arquitectura Hexagonal (ADR-002): prohibido importar FastAPI en el núcleo."
+"starlette".msg = "Arquitectura Hexagonal (ADR-002): prohibido importar Starlette en el núcleo."
+"typer".msg = "Arquitectura Hexagonal (ADR-002): prohibido importar Typer en el núcleo."
+"mcp".msg = "Arquitectura Hexagonal (ADR-002): prohibido importar MCP en el núcleo."
+"langgraph".msg = "Arquitectura Hexagonal (ADR-002): prohibido importar LangGraph en el núcleo."
+"langchain_core".msg = "Arquitectura Hexagonal (ADR-002): prohibido importar LangChain en el núcleo."
+"langchain_google_genai".msg = "Arquitectura Hexagonal (ADR-002): prohibido importar SDK Gemini en el núcleo."
+"pgvector".msg = "Arquitectura Hexagonal (ADR-002): prohibido importar pgvector en el núcleo."
+"psycopg".msg = "Arquitectura Hexagonal (ADR-002): prohibido importar psycopg en el núcleo."
+"sqlite3".msg = "Arquitectura Hexagonal (ADR-002): prohibido importar sqlite3 en el núcleo."

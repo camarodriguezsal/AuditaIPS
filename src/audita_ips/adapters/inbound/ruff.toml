@@ -1,0 +1,14 @@
+extend = "../../../../pyproject.toml"
+
+[lint]
+extend-select = ["TID251"]
+
+[lint.flake8-tidy-imports.banned-api]
+"langgraph".msg = "Adaptadores primarios no deben importar LangGraph; usar factory.py."
+"langchain_core".msg = "Adaptadores primarios no deben importar LangChain; usar factory.py."
+"langchain_google_genai".msg = "Adaptadores primarios no deben importar SDK Gemini; usar factory.py."
+"pgvector".msg = "Adaptadores primarios no deben importar pgvector; usar factory.py."
+"psycopg".msg = "Adaptadores primarios no deben importar psycopg; usar factory.py."
+"sqlite3".msg = "Adaptadores primarios no deben importar sqlite3; usar factory.py."
+"audita_ips.adapters.outbound.pgvector_rag_store".msg = "Usar factory.py para composición."
+"audita_ips.adapters.outbound.langgraph_agents".msg = "Usar factory.py para composición."
